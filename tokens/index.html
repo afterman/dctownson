@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Apply saved theme before first paint so dark mode doesn't flash light. -->
+  <script>try { var t = localStorage.getItem('dct-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+  <title>Tokens — dct.ds</title>
+  <meta name="description" content="Design tokens for dct.ds: colour, typography, spacing, radius and motion, read live from the token build." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Inconsolata:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../dct.css" />
+  <link rel="stylesheet" href="../style.css" />
+  <script src="../components.js" defer blocking="render"></script>
+  <style>
+    /* ── Token reference page ─────────────────────────────────
+       Everything below the header is built by the script at the end
+       of the page from the rules in dct.css, so the page always
+       matches the current token build (scripts/sync-tokens.sh). */
+    .tk {
+      --tk-mono: var(--dct-font-family-mono), monospace;
+      --tk-nav-top: 104px;
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: 64px;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 32px 20px 0;
+    }
+
+    /* Sidebar */
+    .tk-side {
+      position: sticky;
+      top: var(--tk-nav-top);
+      align-self: start;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-height: calc(100dvh - var(--tk-nav-top) - 24px);
+      overflow-y: auto;
+    }
+
+    .tk-search {
+      width: 100%;
+      height: 36px;
+      padding: 0 12px 0 34px;
+      border: 1px solid var(--dct-border-default);
+      border-radius: var(--dct-border-radius-lg);
+      background: var(--dct-bg-default) no-repeat 11px 50% / 15px
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8478' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0'/%3E%3Cpath d='M21 21l-6 -6'/%3E%3C/svg%3E");
+      font: inherit;
+      font-size: var(--dct-font-size-sm);
+      color: var(--dct-fg-default);
+    }
+
+    .tk-search::placeholder { color: var(--dct-fg-subtle); }
+    .tk-search:focus-visible {
+      outline: 2px solid var(--dct-state-focus);
+      outline-offset: 1px;
+    }
+
+    .tk-toc { display: flex; flex-direction: column; gap: 2px; }
+
+    .tk-toc-group {
+      margin: 12px 0 4px;
+      font-size: var(--dct-text-caption-size);
+      font-weight: var(--dct-font-weight-medium);
+      text-transform: uppercase;
+      letter-spacing: var(--dct-font-letter-spacing-wide);
+      color: var(--dct-fg-subtle);
+    }
+
+    .tk-toc-group:first-child { margin-top: 0; }
+
+    .tk-toc a {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 10px;
+      border-radius: var(--dct-border-radius-md);
+      font-size: var(--dct-font-size-sm);
+      color: var(--dct-fg-muted);
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tk-toc a span { color: var(--dct-fg-subtle); font-family: var(--tk-mono); font-size: var(--dct-font-size-xs); }
+    .tk-toc a:hover { background: var(--dct-bg-subtle); color: var(--dct-fg-default); }
+    .tk-toc a.is-current {
+      background: var(--dct-bg-muted);
+      color: var(--dct-fg-default);
+      font-weight: var(--dct-font-weight-medium);
+    }
+
+    /* Header */
+    .tk-head { padding-bottom: 48px; border-bottom: 1px solid var(--dct-border-default); }
+
+    .tk-eyebrow {
+      font-size: var(--dct-text-caption-size);
+      font-weight: var(--dct-font-weight-medium);
+      text-transform: uppercase;
+      letter-spacing: var(--dct-font-letter-spacing-wide);
+      color: var(--dct-accent-default);
+      margin-bottom: 12px;
+    }
+
+    .tk-title {
+      font-family: var(--dct-text-h1-family), sans-serif;
+      font-size: clamp(40px, 6vw, var(--dct-text-h1-size));
+      font-weight: var(--dct-text-h1-weight);
+      line-height: var(--dct-text-h1-leading);
+      letter-spacing: var(--dct-text-h1-tracking);
+      color: var(--dct-fg-default);
+    }
+
+    .tk-lede {
+      max-width: 620px;
+      margin-top: 16px;
+      font-size: var(--dct-text-body-lg-size);
+      line-height: var(--dct-text-body-lg-leading);
+      color: var(--dct-fg-muted);
+    }
+
+    .tk-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .tk-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 26px;
+      padding: 0 10px;
+      border: 1px solid var(--dct-border-default);
+      border-radius: var(--dct-border-radius-full);
+      font-size: var(--dct-font-size-xs);
+      color: var(--dct-fg-muted);
+      white-space: nowrap;
+    }
+
+    .tk-pill b { font-weight: var(--dct-font-weight-medium); color: var(--dct-fg-default); }
+
+    /* Naming anatomy */
+    .tk-anatomy {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 2px;
+      margin-top: 40px;
+      font-family: var(--tk-mono);
+      font-size: clamp(18px, 2.4vw, 26px);
+    }
+
+    .tk-anatomy > div { display: flex; flex-direction: column; gap: 8px; }
+    .tk-anatomy code {
+      padding: 6px 10px;
+      border-radius: var(--dct-border-radius-md);
+      background: var(--dct-bg-subtle);
+      color: var(--dct-fg-default);
+    }
+    .tk-anatomy > div:nth-child(2) code { background: var(--dct-accent-subtle); color: var(--dct-accent-foreground); }
+    .tk-anatomy small {
+      font-family: var(--dct-font-family-sans), sans-serif;
+      font-size: var(--dct-font-size-xs);
+      color: var(--dct-fg-subtle);
+      padding-left: 2px;
+    }
+
+    .tk-tiers {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .tk-tier {
+      padding: 16px;
+      border: 1px solid var(--dct-border-default);
+      border-radius: var(--dct-border-radius-xl);
+    }
+
+    .tk-tier h3 {
+      font-size: var(--dct-font-size-sm);
+      font-weight: var(--dct-font-weight-semibold);
+      color: var(--dct-fg-default);
+    }
+
+    .tk-tier p {
+      margin-top: 6px;
+      font-size: var(--dct-font-size-sm);
+      line-height: var(--dct-font-line-height-normal);
+      color: var(--dct-fg-subtle);
+    }
+
+    .tk-tier code, .tk-desc code {
+      font-family: var(--tk-mono);
+      font-size: 0.95em;
+      color: var(--dct-fg-muted);
+    }
+
+    /* Sections */
+    .tk-section { padding-top: 56px; scroll-margin-top: var(--tk-nav-top); }
+    .tk-section[hidden] { display: none; }
+
+    .tk-h2 {
+      font-family: var(--dct-text-h3-family), sans-serif;
+      font-size: var(--dct-text-title-size);
+      font-weight: var(--dct-text-h3-weight);
+      line-height: var(--dct-text-h3-leading);
+      letter-spacing: var(--dct-text-h3-tracking);
+      color: var(--dct-fg-default);
+    }
+
+    .tk-desc {
+      max-width: 620px;
+      margin-top: 8px;
+      font-size: var(--dct-font-size-sm);
+      line-height: var(--dct-font-line-height-relaxed);
+      color: var(--dct-fg-subtle);
+    }
+
+    .tk-group { margin-top: 28px; }
+    .tk-group[hidden] { display: none; }
+
+    .tk-h3 {
+      margin-bottom: 8px;
+      font-size: var(--dct-text-caption-size);
+      font-weight: var(--dct-font-weight-medium);
+      text-transform: uppercase;
+      letter-spacing: var(--dct-font-letter-spacing-wide);
+      color: var(--dct-fg-subtle);
+    }
+
+    /* Token table */
+    .tk-table {
+      border: 1px solid var(--dct-border-default);
+      border-radius: var(--dct-border-radius-xl);
+      overflow: hidden;
+    }
+
+    .tk-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 16px;
+      min-height: 52px;
+      padding: 8px 16px;
+      border-top: 1px solid var(--dct-border-muted);
+    }
+
+    .tk-row:first-child { border-top: 0; }
+    .tk-row[hidden] { display: none; }
+
+    .tk-row--head {
+      min-height: 36px;
+      background: var(--dct-bg-subtle);
+      font-size: var(--dct-text-caption-size);
+      font-weight: var(--dct-font-weight-medium);
+      text-transform: uppercase;
+      letter-spacing: var(--dct-font-letter-spacing-wide);
+      color: var(--dct-fg-subtle);
+    }
+
+    .tk-row--2 { grid-template-columns: 56px minmax(0, 1.3fr) minmax(0, 1fr); }
+    .tk-row--scale { grid-template-columns: var(--cols); }
+
+    /* Split swatch: light half, dark half. */
+    .tk-swatch {
+      display: flex;
+      width: 56px;
+      height: 32px;
+      border-radius: var(--dct-border-radius-md);
+      overflow: hidden;
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dct-fg-default) 12%, transparent);
+    }
+
+    .tk-swatch i { flex: 1; }
+
+    /* One theme's colour beside its value. */
+    .tk-cval { display: flex; align-items: center; gap: 12px; min-width: 0; }
+
+    .tk-chip {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--dct-border-radius-md);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dct-fg-default) 12%, transparent);
+    }
+
+    .tk-name {
+      justify-self: start;
+      max-width: 100%;
+      padding: 3px 6px;
+      margin-left: -6px;
+      border: 0;
+      border-radius: var(--dct-border-radius-sm);
+      background: none;
+      font-family: var(--tk-mono);
+      font-size: var(--dct-font-size-sm);
+      font-weight: var(--dct-font-weight-medium);
+      color: var(--dct-fg-default);
+      text-align: left;
+      overflow-wrap: anywhere;
+      cursor: copy;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tk-name:hover { background: var(--dct-bg-muted); }
+    .tk-name:focus-visible { outline: 2px solid var(--dct-state-focus); outline-offset: 1px; }
+
+    .tk-val {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      font-family: var(--tk-mono);
+      font-size: var(--dct-font-size-xs);
+      color: var(--dct-fg-muted);
+    }
+
+    .tk-val small { color: var(--dct-fg-subtle); font-size: var(--dct-font-size-xs); overflow-wrap: anywhere; }
+    .tk-val small::before { content: '→ '; }
+    .tk-val .tk-mode { display: none; font-family: var(--dct-font-family-sans), sans-serif; color: var(--dct-fg-subtle); }
+
+    /* Status matrix */
+    .tk-status-preview {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tk-alert {
+      display: flex;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--s-border);
+      border-radius: var(--dct-border-radius-lg);
+      background: var(--s-bg);
+      font-size: var(--dct-font-size-sm);
+      line-height: 1.4;
+    }
+
+    .tk-alert svg { flex-shrink: 0; width: 18px; height: 18px; color: var(--s-icon); }
+    .tk-alert b { display: block; font-weight: var(--dct-font-weight-medium); color: var(--s-text); }
+    .tk-alert span { color: var(--s-text-muted); }
+
+    .tk-alert-solid {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 2px 8px;
+      border-radius: var(--dct-border-radius-md);
+      background: var(--s-solid);
+      color: var(--s-on-solid);
+      font-size: var(--dct-font-size-xs);
+      font-weight: var(--dct-font-weight-medium);
+    }
+
+    .tk-matrix {
+      display: grid;
+      grid-template-columns: minmax(96px, 0.8fr) repeat(4, minmax(0, 1fr));
+      border: 1px solid var(--dct-border-default);
+      border-radius: var(--dct-border-radius-xl);
+      overflow: hidden;
+    }
+
+    .tk-matrix > div {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      min-height: 52px;
+      padding: 8px 12px;
+      border-top: 1px solid var(--dct-border-muted);
+    }
+
+    .tk-matrix > .tk-mh {
+      min-height: 36px;
+      border-top: 0;
+      background: var(--dct-bg-subtle);
+      font-size: var(--dct-text-caption-size);
+      font-weight: var(--dct-font-weight-medium);
+      text-transform: uppercase;
+      letter-spacing: var(--dct-font-letter-spacing-wide);
+      color: var(--dct-fg-subtle);
+    }
+
+    .tk-matrix .tk-rl { font-family: var(--tk-mono); font-size: var(--dct-font-size-xs); color: var(--dct-fg-muted); }
+    .tk-matrix .tk-swatch { width: 40px; height: 28px; flex-shrink: 0; }
+    .tk-matrix button.tk-name { font-size: var(--dct-font-size-xs); font-weight: var(--dct-font-weight-regular); color: var(--dct-fg-muted); }
+
+    /* Primitive ramps */
+    .tk-ramp { margin-top: 20px; }
+    .tk-ramp[hidden] { display: none; }
+
+    .tk-ramp-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .tk-ramp-head h3 {
+      font-size: var(--dct-font-size-sm);
+      font-weight: var(--dct-font-weight-semibold);
+      color: var(--dct-fg-default);
+      text-transform: capitalize;
+    }
+
+    .tk-ramp-head span { font-family: var(--tk-mono); font-size: var(--dct-font-size-xs); color: var(--dct-fg-subtle); }
+
+    .tk-steps {
+      display: grid;
+      grid-template-columns: repeat(var(--n, 11), minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .tk-step {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 0;
+      border: 0;
+      background: none;
+      font: inherit;
+      text-align: left;
+      cursor: copy;
+    }
+
+    .tk-step i {
+      display: block;
+      height: 56px;
+      border-radius: var(--dct-border-radius-md);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dct-fg-default) 10%, transparent);
+      transition: transform 0.15s ease;
+    }
+
+    .tk-step:hover i { transform: translateY(-2px); }
+    .tk-step:focus-visible { outline: 2px solid var(--dct-state-focus); outline-offset: 2px; border-radius: var(--dct-border-radius-md); }
+    .tk-step b { font-size: var(--dct-font-size-xs); font-weight: var(--dct-font-weight-medium); color: var(--dct-fg-default); }
+    .tk-step small { font-family: var(--tk-mono); font-size: var(--dct-font-size-xs); color: var(--dct-fg-subtle); text-transform: lowercase; }
+
+    /* Typography */
+    .tk-styles { border-top: 1px solid var(--dct-border-default); }
+
+    .tk-style {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 24px;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--dct-border-default);
+    }
+
+    .tk-style[hidden] { display: none; }
+
+    .tk-specimen {
+      min-width: 0;
+      color: var(--dct-fg-default);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tk-spec { display: flex; flex-direction: column; gap: 6px; }
+    .tk-spec .tk-name { font-size: var(--dct-font-size-xs); }
+    .tk-spec dl {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2px 12px;
+      font-size: var(--dct-font-size-xs);
+    }
+    .tk-spec dt { color: var(--dct-fg-subtle); }
+    .tk-spec dd { font-family: var(--tk-mono); color: var(--dct-fg-muted); }
+
+    .tk-families {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .tk-family {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 20px;
+      border: 1px solid var(--dct-border-default);
+      border-radius: var(--dct-border-radius-xl);
+    }
+
+    .tk-family-aa { font-size: 56px; line-height: 1; color: var(--dct-fg-default); }
+    .tk-family-chars { font-size: var(--dct-font-size-sm); line-height: 1.6; color: var(--dct-fg-subtle); overflow-wrap: anywhere; }
+
+    .tk-scale-preview {
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      color: var(--dct-fg-default);
+    }
+
+    /* Visual scales: spacing, radius, width, icons */
+    .tk-bar { height: 12px; border-radius: 2px; background: var(--dct-accent-default); opacity: 0.85; }
+
+    .tk-tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+      gap: 12px;
+    }
+
+    .tk-tile {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px;
+      border: 1px solid var(--dct-border-default);
+      border-radius: var(--dct-border-radius-xl);
+    }
+
+    .tk-tile[hidden] { display: none; }
+
+    .tk-tile-demo {
+      display: grid;
+      place-items: center;
+      height: 72px;
+      color: var(--dct-fg-default);
+    }
+
+    .tk-radius-box {
+      width: 64px;
+      height: 64px;
+      border: 2px solid var(--dct-accent-default);
+      background: var(--dct-accent-subtle);
+    }
+
+    .tk-width-line { width: 100%; background: var(--dct-fg-default); }
+    .tk-tile .tk-name { font-size: var(--dct-font-size-xs); }
+    .tk-tile small { font-family: var(--tk-mono); font-size: var(--dct-font-size-xs); color: var(--dct-fg-subtle); }
+
+    /* Motion */
+    .tk-motion-row { display: grid; grid-template-columns: minmax(0, 1.3fr) 128px minmax(0, 2fr); align-items: center; gap: 16px; }
+    .tk-motion-ctl { display: flex; align-items: center; gap: 12px; }
+
+    .tk-track {
+      position: relative;
+      height: 28px;
+      border-radius: var(--dct-border-radius-full);
+      background: var(--dct-bg-subtle);
+    }
+
+    .tk-dot {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--dct-accent-default);
+    }
+
+    .tk-track.is-on .tk-dot { left: calc(100% - 24px); }
+
+    .tk-curve { width: 44px; height: 44px; color: var(--dct-accent-default); }
+    .tk-curve path:first-child { stroke: var(--dct-border-default); }
+
+    .tk-play {
+      height: 28px;
+      padding: 0 12px;
+      border: 1px solid var(--dct-border-default);
+      border-radius: var(--dct-border-radius-full);
+      background: var(--dct-bg-default);
+      font: inherit;
+      font-size: var(--dct-font-size-xs);
+      color: var(--dct-fg-muted);
+      cursor: pointer;
+    }
+
+    .tk-play:hover { color: var(--dct-fg-default); border-color: var(--dct-border-strong); }
+
+    .tk-footer { margin-top: 80px; }
+    .tk-empty { padding: 48px 0; color: var(--dct-fg-subtle); font-size: var(--dct-font-size-sm); }
+
+    /* Copied toast */
+    .tk-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 60;
+      padding: 8px 14px;
+      border-radius: var(--dct-border-radius-full);
+      background: var(--dct-fg-default);
+      color: var(--dct-bg-default);
+      font-family: var(--tk-mono);
+      font-size: var(--dct-font-size-xs);
+      opacity: 0;
+      transform: translate(-50%, 8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .tk-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+    /* Tablet: drop the sidebar to a chip row; tables keep both modes. */
+    @media (max-width: 1023px) {
+      .tk { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 16px; }
+      .tk-side {
+        position: static;
+        max-height: none;
+        overflow: visible;
+        gap: 12px;
+        margin-bottom: 32px;
+      }
+      .tk-toc { flex-direction: row; flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+      .tk-toc::-webkit-scrollbar { display: none; }
+      .tk-toc-group { display: none; }
+      .tk-toc a { flex-shrink: 0; gap: 6px; border: 1px solid var(--dct-border-default); border-radius: var(--dct-border-radius-full); }
+      .tk-tiers { grid-template-columns: minmax(0, 1fr); }
+      .tk-status-preview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tk-families { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* Phone: one mode per row (the current theme), stacked cells. */
+    @media (max-width: 767px) {
+      .tk { padding: 8px 16px 72px; }
+      .tk-row, .tk-row--2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 12px; padding: 12px; }
+      .tk-row > .tk-name { grid-column: 1 / -1; }
+      .tk-chip { width: 28px; height: 28px; }
+      .tk-row--scale { grid-template-columns: minmax(0, 1fr) auto; }
+      .tk-row--scale > .tk-name { grid-column: auto; }
+      .tk-row--scale > :last-child { grid-column: 1 / -1; }
+      .tk-row--head { display: none; }
+      .tk-val .tk-mode { display: inline; }
+      .tk-status-preview { grid-template-columns: minmax(0, 1fr); }
+      .tk-matrix { grid-template-columns: 76px repeat(4, minmax(0, 1fr)); }
+      .tk-matrix > .tk-mh { letter-spacing: 0; padding: 8px 4px; }
+      .tk-matrix button.tk-name { display: none; }
+      .tk-matrix > div { padding: 8px; }
+      .tk-steps { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 12px; }
+      .tk-style { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .tk-motion-row { grid-template-columns: minmax(0, 1fr) auto; }
+      .tk-motion-row .tk-track { grid-column: 1 / -1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tk-step i, .tk-toast { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <bg-pattern aria-hidden="true"></bg-pattern>
+  <site-nav type="casestudy" title="Tokens" depth="../"></site-nav>
+
+  <div class="tk anim anim-2">
+    <aside class="tk-side" aria-label="Token sections">
+      <input class="tk-search" id="tkSearch" type="search" placeholder="Filter tokens" aria-label="Filter tokens" autocomplete="off" spellcheck="false" />
+      <nav class="tk-toc" id="tkToc"></nav>
+    </aside>
+
+    <main>
+      <header class="tk-head">
+        <p class="tk-eyebrow">dct.ds</p>
+        <h1 class="tk-title">Design tokens</h1>
+        <p class="tk-lede">The named values behind every colour, type style, space and motion on this site. Colour is decided in Figma, exported to dct.ds and built into CSS custom properties that switch between light and dark.</p>
+        <div class="tk-meta" id="tkMeta"></div>
+
+        <div class="tk-anatomy" aria-label="Token name anatomy">
+          <div><code>--dct</code><small>namespace</small></div>
+          <div><code>-status</code><small>category</small></div>
+          <div><code>-success</code><small>role</small></div>
+          <div><code>-bg-subtle</code><small>property · variant</small></div>
+        </div>
+
+        <div class="tk-tiers">
+          <div class="tk-tier">
+            <h3>Primitives</h3>
+            <p>Raw values named by position, like <code>--dct-gray-950</code>. The same in both themes.</p>
+          </div>
+          <div class="tk-tier">
+            <h3>Semantic</h3>
+            <p>Named by purpose, like <code>--dct-bg-default</code>. These point at primitives and switch with the theme.</p>
+          </div>
+          <div class="tk-tier">
+            <h3>In use</h3>
+            <p>Components only use semantic and text tokens, so a theme change never touches component code.</p>
+          </div>
+        </div>
+      </header>
+
+      <div id="tkSections"></div>
+      <p class="tk-empty" id="tkEmpty" hidden>No tokens match that filter.</p>
+      <site-footer class="tk-footer" depth="../"></site-footer>
+    </main>
+  </div>
+
+  <div class="tk-toast" id="tkToast" role="status" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    /* ── Read the token build ──────────────────────────────────
+       light: every value in the base :root rule.
+       dark:  overrides in :root[data-theme="dark"]. */
+    const sheet = [...document.styleSheets].find(s => s.href && /\/dct\.css(\?|$)/.test(s.href));
+    if (!sheet) return;
+
+    const light = new Map();
+    const dark = new Map();
+    const read = (rule, into) => {
+      for (let i = 0; i < rule.style.length; i++) {
+        const name = rule.style[i];
+        if (name.startsWith('--dct-')) into.set(name, rule.style.getPropertyValue(name).trim());
+      }
+    };
+    for (const rule of sheet.cssRules) {
+      if (rule.selectorText === ':root') read(rule, light);
+      else if (rule.selectorText === ':root[data-theme="dark"]') read(rule, dark);
+    }
+
+    const names = [...light.keys()];
+    const raw = (name, mode) => (mode === 'dark' && dark.has(name) ? dark.get(name) : light.get(name));
+    const aliasOf = v => { const m = /^var\((--dct-[\w-]+)\)$/.exec(v || ''); return m ? m[1] : null; };
+    const resolve = (name, mode, depth = 0) => {
+      const v = raw(name, mode);
+      const a = aliasOf(v);
+      return a && depth < 8 ? resolve(a, mode, depth + 1) : v;
+    };
+    const short = n => n.replace(/^--dct-/, '');
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    // Primitive ramps and the semantic colour groups, by prefix.
+    const HUES = ['gray', 'accent', 'blue', 'red', 'green', 'yellow'];
+    const STEP = /^--dct-(gray|accent|blue|red|green|yellow)-(\d+)$/;
+    const isColour = n => /^(#|rgb|hsl|color|oklab|oklch)/i.test(resolve(n, 'light') || '');
+
+    const SEMANTIC = [
+      ['Background', /^--dct-bg-/],
+      ['Foreground', /^--dct-fg-/],
+      ['Border', /^--dct-border-(?!radius|width)/],
+      ['Accent', /^--dct-accent-(?!\d)/],
+      ['Icon', /^--dct-icon-/],
+      ['Surface', /^--dct-surface-/],
+      ['State', /^--dct-state-/],
+      ['Danger', /^--dct-danger-/],
+    ];
+
+    const STATUS = ['success', 'warning', 'error', 'info'];
+    const STATUS_ROLES = ['bg', 'bg-subtle', 'border', 'text', 'text-muted', 'icon', 'solid', 'on-solid'];
+
+    const TEXT_STYLES = ['display', 'h1', 'h2', 'h3', 'title', 'subtitle', 'body-lg', 'body', 'body-sm', 'label', 'caption'];
+    const textProp = (style, prop) => {
+      const alt = { leading: 'line-height', tracking: 'letter-spacing' }[prop];
+      const n = `--dct-text-${style}-${prop}`;
+      return light.has(n) ? n : (alt && light.has(`--dct-text-${style}-${alt}`) ? `--dct-text-${style}-${alt}` : null);
+    };
+
+    const byNum = (a, b) => parseFloat(resolve(a, 'light')) - parseFloat(resolve(b, 'light'));
+    const pick = re => names.filter(n => re.test(n));
+
+    /* ── Builders ─────────────────────────────────────────────── */
+    const nameBtn = (n, label = n) => `<button class="tk-name" type="button" data-copy="${n}" title="Copy var(${n})">${esc(label)}</button>`;
+
+    const valCell = (n, mode) => {
+      const v = raw(n, mode);
+      const a = aliasOf(v);
+      const end = resolve(n, mode);
+      return `<div class="tk-val"><span><span class="tk-mode">${mode === 'dark' ? 'Dark ' : 'Light '}</span>${esc(end)}</span>${a ? `<small>${esc(short(a))}</small>` : ''}</div>`;
+    };
+
+    const chip = (n, mode) => `<span class="tk-chip" style="background:${esc(resolve(n, mode))}"></span>`;
+    const themeCell = (n, mode) => `<div class="tk-cval">${chip(n, mode)}${valCell(n, mode)}</div>`;
+
+    const colourRow = n => `<div class="tk-row" data-q="${n}">
+        ${nameBtn(n)}
+        ${themeCell(n, 'light')}
+        ${dark.has(n) ? themeCell(n, 'dark') : `<div class="tk-cval">${chip(n, 'light')}<div class="tk-val"><span><span class="tk-mode">Dark </span>Same as light</span></div></div>`}
+      </div>`;
+
+    const table = rows =>
+      `<div class="tk-table"><div class="tk-row tk-row--head"><span>Token</span><span>Light</span><span>Dark</span></div>${rows.join('')}</div>`;
+
+    const group = (title, inner) => `<div class="tk-group" data-group>${title ? `<h3 class="tk-h3">${title}</h3>` : ''}${inner}</div>`;
+
+    const section = (id, title, desc, body, navGroup) => ({ id, title, desc, body, navGroup });
+
+    const sections = [];
+
+    // Colour — semantic
+    sections.push(section('color', 'Semantic colour',
+      'Colours named by what they do, with their light and dark values side by side. The arrow shows which primitive the token points at in that theme.',
+      SEMANTIC.map(([title, re]) => {
+        const rows = pick(re).filter(isColour).map(colourRow);
+        return rows.length ? group(title, table(rows)) : '';
+      }).join(''), 'Colour'));
+
+    // Colour — status
+    const icon = {
+      success: '<path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M9 12l2 2l4 -4" />',
+      warning: '<path d="M12 9v4" /><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z" /><path d="M12 16h.01" />',
+      error: '<path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M12 8v4" /><path d="M12 16h.01" />',
+      info: '<path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M12 9h.01" /><path d="M11 12h1v4h1" />',
+    };
+    const copy = { success: ['Saved', 'Your changes are live.'], warning: ['Heads up', 'This can’t be undone.'], error: ['Failed', 'Try again in a moment.'], info: ['New version', 'v0.2 is available.'] };
+    const alertVars = s => STATUS_ROLES.map(r => `--s-${r}: var(--dct-status-${s}-${r})`).join(';');
+
+    sections.push(section('status', 'Status colour',
+      'Feedback colours for alerts, badges and messages. The examples use the current theme; the matrix shows both. Switch theme in the nav to compare.',
+      `<div class="tk-status-preview" data-group>${STATUS.map(s => `
+          <div class="tk-alert" style="${alertVars(s)}" data-q="status ${s}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon[s]}</svg>
+            <div><b>${copy[s][0]}</b><span>${copy[s][1]}</span><br /><span class="tk-alert-solid">${s}</span></div>
+          </div>`).join('')}</div>
+        <div class="tk-matrix" data-q="${STATUS.flatMap(s => STATUS_ROLES.map(r => `--dct-status-${s}-${r}`)).join(' ')}">
+          <div class="tk-mh">Role</div>${STATUS.map(s => `<div class="tk-mh">${s}</div>`).join('')}
+          ${STATUS_ROLES.map(r => `<div class="tk-rl">${r}</div>${STATUS.map(s => {
+            const n = `--dct-status-${s}-${r}`;
+            if (!light.has(n)) return '<div></div>';
+            return `<div><span class="tk-swatch"><i style="background:${esc(resolve(n, 'light'))}"></i><i style="background:${esc(resolve(n, 'dark'))}"></i></span>${nameBtn(n, short(raw(n, 'light') && aliasOf(raw(n, 'light')) || n))}</div>`;
+          }).join('')}`).join('')}
+        </div>`, 'Colour'));
+
+    // Colour — primitives
+    const statics = pick(/^--dct-static-/);
+    sections.push(section('primitives', 'Primitives',
+      'The raw palette, 50 to 950. Semantic tokens point at these; components shouldn’t use them directly. Click a step to copy it.',
+      HUES.map(h => {
+        const steps = names.filter(n => STEP.test(n) && n.startsWith(`--dct-${h}-`)).sort((a, b) => +a.split('-').pop() - +b.split('-').pop());
+        if (!steps.length) return '';
+        return `<div class="tk-ramp" data-group>
+          <div class="tk-ramp-head"><h3>${h}</h3><span>--dct-${h}-{step}</span></div>
+          <div class="tk-steps" style="--n:${steps.length}">${steps.map(n => `<button class="tk-step" type="button" data-copy="${n}" data-q="${n}" title="Copy var(${n})"><i style="background:${esc(light.get(n))}"></i><b>${n.split('-').pop()}</b><small>${esc(light.get(n))}</small></button>`).join('')}</div>
+        </div>`;
+      }).join('') + (statics.length ? group('Static', table(statics.map(colourRow))) : ''), 'Colour'));
+
+    // Typography — text styles
+    const sample = { display: 'Systems, not screens', h1: 'Happier, healthier lives', h2: 'Design tokens in practice', h3: 'Colour decided in Figma', title: 'Cross-functional teams', subtitle: 'Interfaces for health and fitness products', 'body-lg': 'A systems-driven designer building interfaces for med tech products.', body: 'Tokens keep design and code in step as the product scales.', 'body-sm': 'Every value here is read live from the token build.', label: 'Label text', caption: 'Caption · metadata' };
+    sections.push(section('text', 'Text styles',
+      'Composite styles that set family, size, weight, line height and tracking together. Use these before reaching for the individual scales below.',
+      `<div class="tk-styles" data-group>${TEXT_STYLES.filter(s => textProp(s, 'size')).map(s => {
+        const p = k => textProp(s, k);
+        const style = ['family', 'size', 'weight', 'leading', 'tracking'].map(k => {
+          const n = p(k); if (!n) return '';
+          const css = { family: 'font-family', size: 'font-size', weight: 'font-weight', leading: 'line-height', tracking: 'letter-spacing' }[k];
+          return `${css}:var(${n})${k === 'family' ? ', sans-serif' : ''}`;
+        }).join(';');
+        const fam = (resolve(p('family'), 'light') || '').replace(/'/g, '');
+        return `<div class="tk-style" data-q="--dct-text-${s} ${s}">
+          <div class="tk-specimen" style="${style}">${sample[s]}</div>
+          <div class="tk-spec">${nameBtn(`--dct-text-${s}-size`, `--dct-text-${s}-*`)}
+            <dl><dt>Family</dt><dd>${esc(fam)}</dd><dt>Size</dt><dd>${esc(resolve(p('size'), 'light'))}</dd><dt>Weight</dt><dd>${esc(resolve(p('weight'), 'light'))}</dd><dt>Leading</dt><dd>${esc(resolve(p('leading'), 'light') || '–')}</dd><dt>Tracking</dt><dd>${esc(resolve(p('tracking'), 'light') || '–')}</dd></dl>
+          </div></div>`;
+      }).join('')}</div>`, 'Type'));
+
+    // Typography — families and scales
+    const scaleRow = (n, styleProp, text) => `<div class="tk-row tk-row--scale" data-q="${n}" style="--cols:minmax(0,1.1fr) 80px minmax(0,2fr)">
+        ${nameBtn(n)}<div class="tk-val"><span>${esc(resolve(n, 'light'))}</span></div>
+        <div class="tk-scale-preview" style="${styleProp}:var(${n})">${text}</div></div>`;
+    const scaleTable = rows => `<div class="tk-table">${rows.join('')}</div>`;
+
+    sections.push(section('type-scale', 'Type scale',
+      'The building blocks behind the text styles: families, sizes, weights, line heights and letter spacing.',
+      group('Families', `<div class="tk-families">${pick(/^--dct-font-family-/).map(n => `
+          <div class="tk-family" data-q="${n}">
+            <div class="tk-family-aa" style="font-family:var(${n}), sans-serif">Aa</div>
+            <div class="tk-family-chars" style="font-family:var(${n}), sans-serif">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+            ${nameBtn(n)}<div class="tk-val"><span>${esc(resolve(n, 'light'))}</span></div>
+          </div>`).join('')}</div>`) +
+      group('Size', scaleTable(pick(/^--dct-font-size-/).sort(byNum).map(n => scaleRow(n, 'font-size', 'Happier, healthier lives')))) +
+      group('Weight', scaleTable(pick(/^--dct-font-weight-/).sort(byNum).map(n => scaleRow(n, 'font-weight', 'Happier, healthier lives')))) +
+      group('Line height', scaleTable(pick(/^--dct-font-line-height-/).filter(n => !isNaN(parseFloat(resolve(n, 'light')))).sort(byNum).map(n => scaleRow(n, 'line-height', 'Two lines of text<br />to show the spacing')))) +
+      group('Letter spacing', scaleTable(pick(/^--dct-font-letter-spacing-/).sort(byNum).map(n => scaleRow(n, 'letter-spacing', 'HAPPIER, HEALTHIER LIVES')))),
+      'Type'));
+
+    // Spacing
+    const spacing = pick(/^--dct-spacing-(?!icon)/).sort(byNum);
+    const maxSpace = Math.max(...spacing.map(n => parseFloat(resolve(n, 'light'))));
+    sections.push(section('spacing', 'Spacing',
+      'A 4px-based scale for padding, gaps and layout. Half steps (0-5, 1-5…) cover the tight spots.',
+      group('', scaleTable(spacing.map(n => {
+        const px = parseFloat(resolve(n, 'light'));
+        return `<div class="tk-row tk-row--scale" data-q="${n}" style="--cols:minmax(0,1fr) 64px minmax(0,2fr)">
+          ${nameBtn(n)}<div class="tk-val"><span>${esc(resolve(n, 'light'))}</span></div>
+          <div><div class="tk-bar" style="width:${Math.max(2, (px / maxSpace) * 100)}%"></div></div></div>`;
+      }))), 'Layout'));
+
+    // Radius, border width, icon size
+    const tiles = (list, demo) => `<div class="tk-tiles">${list.map(n => `<div class="tk-tile" data-q="${n}"><div class="tk-tile-demo">${demo(n)}</div>${nameBtn(n, short(n))}<small>${esc(resolve(n, 'light'))}</small></div>`).join('')}</div>`;
+    sections.push(section('radius', 'Radius and border',
+      'Corner radius for surfaces and controls, and stroke widths for borders and dividers.',
+      group('Radius', tiles(pick(/^--dct-border-radius-/).sort(byNum), n => `<div class="tk-radius-box" style="border-radius:var(${n})"></div>`)) +
+      group('Border width', tiles(pick(/^--dct-border-width-/).sort(byNum), n => `<div class="tk-width-line" style="height:var(${n})"></div>`)),
+      'Layout'));
+
+    const iconSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:100%;height:100%"><path d="M12 21a9 9 0 1 0 0 -18a9 9 0 0 0 0 18" /><path d="M9 10l.01 0" /><path d="M15 10l.01 0" /><path d="M9.5 15a3.5 3.5 0 0 0 5 0" /></svg>';
+    sections.push(section('icons', 'Icon size',
+      'Sizes for Tabler icons. Icons inherit the text colour unless an icon token sets it.',
+      group('', tiles(pick(/^--dct-spacing-icon-/).sort(byNum), n => `<div style="width:var(${n});height:var(${n})">${iconSvg}</div>`)),
+      'Layout'));
+
+    // Motion
+    const durations = pick(/^--dct-motion-duration-/).sort(byNum);
+    const easings = pick(/^--dct-motion-easing-/);
+    const curve = n => {
+      const m = /cubic-bezier\(([^)]+)\)/.exec(resolve(n, 'light'));
+      if (!m) return '';
+      const [x1, y1, x2, y2] = m[1].split(',').map(Number);
+      const Y = v => 40 - v * 32;
+      return `<svg class="tk-curve" viewBox="0 0 44 44" fill="none" stroke-width="1.5" aria-hidden="true"><path d="M4 40H40M4 40V4" /><path stroke="currentColor" stroke-width="2" d="M4 ${Y(0)}C${4 + x1 * 36} ${Y(y1)} ${4 + x2 * 36} ${Y(y2)} 40 ${Y(1)}" /></svg>`;
+    };
+    const motionRow = (n, demoStyle, lead) => `<div class="tk-row tk-row--2" data-q="${n}" style="display:block">
+        <div class="tk-motion-row">
+          <div>${nameBtn(n)}<div class="tk-val"><span>${esc(resolve(n, 'light'))}</span></div></div>
+          ${lead}
+          <div class="tk-track" data-play style="${demoStyle}"><span class="tk-dot"></span></div>
+        </div></div>`;
+    const playBtn = '<button class="tk-play" type="button" data-play-btn>Play</button>';
+    sections.push(section('motion', 'Motion',
+      'Durations and easing curves. Press Play to run one; easings all run at the crawl duration so you can compare their shapes.',
+      group('Duration', scaleTable(durations.map(n => motionRow(n, `--d:var(${n});--e:var(--dct-motion-easing-ease-in-out)`, `<div class="tk-motion-ctl">${playBtn}</div>`)))) +
+      group('Easing', scaleTable(easings.map(n => motionRow(n, `--d:var(--dct-motion-duration-crawl);--e:var(${n})`, `<div class="tk-motion-ctl">${curve(n)}${playBtn}</div>`)))),
+      'Motion'));
+
+    /* ── Render ───────────────────────────────────────────────── */
+    const mount = document.getElementById('tkSections');
+    mount.innerHTML = sections.map(s => `
+      <section class="tk-section" id="${s.id}" aria-labelledby="${s.id}-h">
+        <h2 class="tk-h2" id="${s.id}-h">${s.title}</h2>
+        <p class="tk-desc">${s.desc}</p>
+        ${s.body}
+      </section>`).join('');
+
+    // Motion tracks animate left with the token's duration and easing.
+    const style = document.createElement('style');
+    style.textContent = '.tk-track .tk-dot { transition: left var(--d) var(--e); }';
+    document.head.appendChild(style);
+
+    // Section nav with counts.
+    const count = s => document.querySelectorAll(`#${s.id} [data-copy]`).length;
+    let lastGroup = '';
+    document.getElementById('tkToc').innerHTML = sections.map(s => {
+      const head = s.navGroup !== lastGroup ? `<p class="tk-toc-group">${s.navGroup}</p>` : '';
+      lastGroup = s.navGroup;
+      return `${head}<a href="#${s.id}">${s.title}<span>${count(s)}</span></a>`;
+    }).join('');
+
+    // Header meta: version and commit from the file header, token counts.
+    fetch(sheet.href).then(r => r.text()).then(text => {
+      const m = /@dct-ds\/tokens v([\d.]+) \(([0-9a-f]+)\)/.exec(text);
+      const themed = [...dark.keys()].length;
+      document.getElementById('tkMeta').innerHTML = [
+        m ? `<span class="tk-pill">@dct-ds/tokens <b>v${m[1]}</b></span>` : '',
+        m ? `<span class="tk-pill">commit <b>${m[2]}</b></span>` : '',
+        `<span class="tk-pill"><b>${names.length}</b> tokens</span>`,
+        `<span class="tk-pill"><b>${themed}</b> switch in dark</span>`,
+        `<span class="tk-pill">Source <b>Figma → dct.ds</b></span>`,
+      ].join('');
+    }).catch(() => {});
+
+    /* ── Copy ─────────────────────────────────────────────────── */
+    const toast = document.getElementById('tkToast');
+    let toastTimer;
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('[data-copy]');
+      if (btn) {
+        const text = `var(${btn.dataset.copy})`;
+        (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).catch(() => {}).finally(() => {
+          toast.textContent = `Copied ${text}`;
+          toast.classList.add('is-on');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toast.classList.remove('is-on'), 1400);
+        });
+        return;
+      }
+      const play = e.target.closest('[data-play], [data-play-btn]');
+      if (play) {
+        // Always replay from the start: snap the dot back with no
+        // transition, then let it run with the token's timing.
+        const track = play.matches('[data-play]') ? play : play.closest('.tk-motion-row').querySelector('[data-play]');
+        const dot = track.querySelector('.tk-dot');
+        track.classList.remove('is-on');
+        dot.style.transition = 'none';
+        void dot.offsetWidth;
+        dot.style.transition = '';
+        requestAnimationFrame(() => track.classList.add('is-on'));
+      }
+    });
+
+    /* ── Filter ───────────────────────────────────────────────── */
+    const search = document.getElementById('tkSearch');
+    const empty = document.getElementById('tkEmpty');
+    search.addEventListener('input', () => {
+      const q = search.value.trim().toLowerCase().replace(/^var\(|\)$/g, '');
+      let any = false;
+      for (const sec of mount.querySelectorAll('.tk-section')) {
+        let secHit = false;
+        for (const item of sec.querySelectorAll('[data-q]')) {
+          const hit = !q || item.dataset.q.toLowerCase().includes(q);
+          item.hidden = !hit;
+          if (hit) secHit = true;
+        }
+        for (const g of sec.querySelectorAll('[data-group]')) {
+          g.hidden = !!q && !g.querySelector('[data-q]:not([hidden])');
+        }
+        sec.hidden = !secHit;
+        any = any || secHit;
+      }
+      empty.hidden = any;
+    });
+
+    /* ── Current section in the nav ───────────────────────────── */
+    // The current section is the last one whose top has passed 35% of
+    // the window, checked once per frame while scrolling.
+    const links = [...document.querySelectorAll('#tkToc a')];
+    const secs = [...mount.querySelectorAll('.tk-section')];
+    let ticking = false;
+    const markCurrent = () => {
+      ticking = false;
+      const line = innerHeight * 0.35;
+      let cur = null;
+      for (const s of secs) if (!s.hidden && s.getBoundingClientRect().top <= line) cur = s.id;
+      links.forEach(a => a.classList.toggle('is-current', a.hash === `#${cur}`));
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(markCurrent); } }, { passive: true });
+    markCurrent();
+  })();
+  </script>
+</body>
+</html>

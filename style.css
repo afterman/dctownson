@@ -462,15 +462,16 @@ site-nav {
   display: flex;
   align-items: center;
   height: auto;
-  padding: 12px 16px 12px 12px;
-  border: 1px solid var(--dct-border-muted);
-  border-radius: var(--dct-border-radius-xl);
+  padding: 8px;
+  border: 1px solid var(--dct-border-default);
+  border-radius: var(--dct-border-radius-2xl);
   background: color-mix(in srgb, var(--dct-bg-default) 80%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
   pointer-events: auto;
   transition: background-color 0.2s ease, border-color 0.2s ease;
+  gap:8px;
 }
 
 .nav-pill--back { padding: 12px; }
@@ -483,7 +484,7 @@ site-nav {
   width: 32px;
   height: 32px;
   padding: 2px;
-  border-radius: var(--dct-border-radius-full);
+  border-radius: var(--dct-border-radius-lg);
   object-fit: cover;
   background: linear-gradient(135deg, var(--dct-accent-default), var(--dct-fg-muted));
   flex-shrink: 0;
@@ -495,6 +496,7 @@ site-nav {
   font-weight: var(--dct-font-weight-medium);
   line-height: 20px;
   color: var(--dct-fg-muted);
+  padding-right: 8px;
 }
 
 .nav-links {
@@ -622,7 +624,7 @@ dct-button { display: inline-flex; }
   justify-content: center;
   gap: var(--dct-spacing-2);
   border: 1px solid transparent;
-  border-radius: var(--dct-border-radius-xl);
+  border-radius: var(--dct-border-radius-lg);
   font-family: var(--dct-font-family-sans), sans-serif;
   font-weight: var(--dct-font-weight-medium);
   line-height: 1;
@@ -835,22 +837,21 @@ html .contact-header h2 {
 }
 
 .hero-statement {
-  grid-column: 2 / span 6;
+  grid-column: 2 / span 8;
   font-family: var(--dct-font-family-sans), sans-serif;
-  font-size: var(--dct-font-size-lg);
-  font-weight: var(--dct-font-weight-regular);
+  font-size: var(--dct-font-size-3xl);
+  font-weight: var(--dct-font-weight-semibold);
   line-height: 1.4;
   letter-spacing: var(--dct-font-letter-spacing-normal);
   color: var(--dct-fg-muted);
   text-wrap: pretty;
-  max-width:640px;
   padding-bottom:24px;
 }
 
 .hero-subline {
   grid-column: 2 / span 6;
   font-family: var(--dct-font-family-sans), sans-serif;
-  font-size: var(--dct-font-size-sm);
+  font-size: var(--dct-font-size-base);
   font-weight: var(--dct-font-weight-regular);
   line-height: 1.4;
   letter-spacing: var(--dct-font-letter-spacing-normal);

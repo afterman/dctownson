@@ -96,7 +96,7 @@ class SiteNav extends HTMLElement {
       <nav class="home-nav anim anim-1">
         <div class="nav-inner">
           <div class="nav-pill nav-name anim anim-2">
-            <img class="nav-avatar" src="${depth}assets/images/DCT-Selfie-BW.png" alt="" />
+            <img class="nav-avatar" src="${depth}assets/images/dct-avatar-hike.png" alt="" />
             <span class="hero-eyebrow">Daniel C Townson</span>
           </div>
           ${this._navRightHTML(depth)}
