@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Inconsolata:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../tokens.css" />
+  <link rel="stylesheet" href="../dct.css" />
   <link rel="stylesheet" href="../style.css" />
   <script src="../components.js" defer blocking="render"></script>
   <style>
@@ -63,15 +63,15 @@
       font-weight: 700;
       line-height: 1.15;
       letter-spacing: -0.02em;
-      color: var(--color-fg-default);
+      color: var(--dct-fg-default);
     }
 
     .resume-tagline {
       font-family: 'Inter', sans-serif;
-      font-size: var(--font-size-base);
-      font-weight: var(--font-weight-normal);
+      font-size: var(--dct-font-size-base);
+      font-weight: var(--dct-font-weight-regular);
       line-height: 1.62;
-      color: var(--color-fg-muted);
+      color: var(--dct-fg-muted);
       max-width: 620px;
     }
 
@@ -81,21 +81,21 @@
       gap: 6px;
       margin-top: 8px;
       padding: 6px 16px;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--color-border-default);
-      background: var(--color-bg-subtle);
+      border-radius: var(--dct-border-radius-lg);
+      border: 1px solid var(--dct-border-default);
+      background: var(--dct-bg-subtle);
       font-family: 'Inter', sans-serif;
-      font-size: var(--font-size-sm);
-      font-weight: var(--font-weight-semibold);
-      color: var(--color-fg-muted);
+      font-size: var(--dct-font-size-sm);
+      font-weight: var(--dct-font-weight-semibold);
+      color: var(--dct-fg-muted);
       text-decoration: none;
       transition: background 0.15s ease, border-color 0.15s ease;
       width: fit-content;
     }
 
     .resume-download:hover {
-      background: var(--color-bg-muted);
-      border-color: var(--color-border-strong);
+      background: var(--dct-bg-muted);
+      border-color: var(--dct-border-strong);
     }
 
     /* ── Section label ───────────────────────────────── */
@@ -105,9 +105,9 @@
       font-weight: 500;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--color-fg-subtle);
+      color: var(--dct-fg-subtle);
       padding-bottom: 12px;
-      border-bottom: 1px solid var(--color-border-default);
+      border-bottom: 1px solid var(--dct-border-default);
       margin-bottom: 24px;
     }
 
@@ -120,7 +120,7 @@
       font-family: 'Inter', sans-serif;
       font-size: 15px;
       font-weight: 600;
-      color: var(--color-fg-default);
+      color: var(--dct-fg-default);
       margin-bottom: 4px;
     }
 
@@ -128,7 +128,7 @@
       font-family: 'Inconsolata', monospace;
       font-size: 12px;
       font-weight: 400;
-      color: var(--color-fg-subtle);
+      color: var(--dct-fg-subtle);
       margin-bottom: 16px;
     }
 
@@ -152,7 +152,7 @@
       font-family: 'Inter', sans-serif;
       font-size: 13px;
       font-weight: 500;
-      color: var(--color-fg-default);
+      color: var(--dct-fg-default);
       white-space: nowrap;
     }
 
@@ -160,7 +160,7 @@
       font-family: 'Inconsolata', monospace;
       font-size: 11px;
       font-weight: 400;
-      color: var(--color-accent-default);
+      color: var(--dct-accent-default);
       text-decoration: none;
       opacity: 0;
       transition: opacity 0.2s ease;
@@ -176,12 +176,12 @@
       font-size: 13px;
       font-weight: 400;
       line-height: 1.62;
-      color: var(--color-fg-muted);
+      color: var(--dct-fg-muted);
     }
 
     .exp-project-desc strong {
       font-weight: 700;
-      color: var(--color-fg-default);
+      color: var(--dct-fg-default);
     }
 
     /* ── Sidebar ─────────────────────────────────────── */
@@ -199,7 +199,7 @@
       font-weight: 500;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--color-fg-subtle);
+      color: var(--dct-fg-subtle);
       margin-bottom: 8px;
     }
 
@@ -217,11 +217,11 @@
       height: 24px;
       padding: 0 12px;
       border-radius: 12px;
-      background: var(--color-bg-subtle);
+      background: var(--dct-bg-subtle);
       font-family: 'Inconsolata', monospace;
       font-size: 11px;
       font-weight: 400;
-      color: var(--color-fg-default);
+      color: var(--dct-fg-default);
       white-space: nowrap;
       cursor: default;
       transition: background 0.15s ease, color 0.15s ease, outline 0.15s ease;
@@ -233,8 +233,8 @@
     }
 
     .chip.chip--highlighted {
-      background: var(--color-accent-default);
-      color: var(--color-accent-contrast);
+      background: var(--dct-accent-default);
+      color: var(--dct-fg-on-accent);
     }
 
     .chip.chip--dimmed {
@@ -243,7 +243,7 @@
 
     /* Project entries get highlighted when a linked chip is hovered */
     .exp-project.project--highlighted .exp-project-name {
-      color: var(--color-accent-default);
+      color: var(--dct-accent-default);
     }
 
     .exp-project.project--highlighted .exp-project-link {
@@ -262,7 +262,7 @@
       font-family: 'Inter', sans-serif;
       font-size: 13px;
       font-weight: 600;
-      color: var(--color-fg-default);
+      color: var(--dct-fg-default);
       margin-bottom: 2px;
     }
 
@@ -271,19 +271,19 @@
       font-size: 13px;
       font-weight: 400;
       line-height: 1.5;
-      color: var(--color-fg-muted);
+      color: var(--dct-fg-muted);
     }
 
     /* ── Divider between companies ───────────────────── */
     .exp-divider {
       border: none;
-      border-top: 1px solid var(--color-border-default);
+      border-top: 1px solid var(--dct-border-default);
       margin: 28px 0;
     }
 
     /* ── Footer ──────────────────────────────────────── */
     .resume-footer {
-      border-top: 1px solid var(--color-border-default);
+      border-top: 1px solid var(--dct-border-default);
       padding-top: 24px;
       margin-top: 48px;
     }
@@ -291,7 +291,7 @@
     .resume-footer p {
       font-family: 'Inconsolata', monospace;
       font-size: 13px;
-      color: var(--color-fg-subtle);
+      color: var(--dct-fg-subtle);
     }
   </style>
 </head>
@@ -498,7 +498,7 @@
 
     <!-- Footer -->
     <footer class="resume-footer">
-      <p>Built with <a href="https://fonts.google.com/specimen/Inter" target="_blank" rel="noopener" style="color: var(--color-fg-muted); border-bottom: 1px solid var(--color-border-default);">Inter</a> and <a href="https://dct.design" target="_blank" rel="noopener" style="color: var(--color-fg-muted); border-bottom: 1px solid var(--color-border-default);">dct tokens</a>.</p>
+      <p>Built with <a href="https://fonts.google.com/specimen/Inter" target="_blank" rel="noopener" style="color: var(--dct-fg-muted); border-bottom: 1px solid var(--dct-border-default);">Inter</a> and <a href="https://dct.design" target="_blank" rel="noopener" style="color: var(--dct-fg-muted); border-bottom: 1px solid var(--dct-border-default);">dct tokens</a>.</p>
       <p style="margin-top: 4px;">© 2026 Daniel C Townson</p>
     </footer>
 
