@@ -1,0 +1,30 @@
+{
+  "name": "@afterman/dct-tokens",
+  "version": "0.2.0",
+  "description": "dct design tokens: Figma variables -> W3C DTCG -> CSS / JS / Tailwind",
+  "type": "module",
+  "license": "UNLICENSED",
+  "private": true,
+  "files": [
+    "build",
+    "tokens"
+  ],
+  "exports": {
+    ".": {
+      "types": "./build/js/tokens.d.ts",
+      "import": "./build/js/tokens.mjs"
+    },
+    "./css": "./build/css/dct.css",
+    "./tailwind": "./build/tailwind/preset.cjs",
+    "./tokens.json": "./build/json/dct.tokens.json"
+  },
+  "scripts": {
+    "tokens:source": "node scripts/figma-to-dtcg.mjs",
+    "tokens:build": "style-dictionary build --config style-dictionary.config.mjs",
+    "build": "npm run tokens:source && npm run tokens:build",
+    "check": "node scripts/check-names.mjs"
+  },
+  "devDependencies": {
+    "style-dictionary": "^4.4.0"
+  }
+}

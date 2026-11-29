@@ -1,0 +1,286 @@
+{
+  "spacing": {
+    "1": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/1"
+      }
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/2"
+      }
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": "12px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/3"
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/4"
+      }
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": "20px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/5"
+      }
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/6"
+      }
+    },
+    "7": {
+      "$type": "dimension",
+      "$value": "28px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/7"
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "32px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/8"
+      }
+    },
+    "9": {
+      "$type": "dimension",
+      "$value": "36px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/9"
+      }
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/10"
+      }
+    },
+    "11": {
+      "$type": "dimension",
+      "$value": "44px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/11"
+      }
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/12"
+      }
+    },
+    "14": {
+      "$type": "dimension",
+      "$value": "56px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/14"
+      }
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": "64px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/16"
+      }
+    },
+    "20": {
+      "$type": "dimension",
+      "$value": "80px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/20"
+      }
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": "96px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/24"
+      }
+    },
+    "28": {
+      "$type": "dimension",
+      "$value": "112px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/28"
+      }
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": "128px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/32"
+      }
+    },
+    "36": {
+      "$type": "dimension",
+      "$value": "144px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/36"
+      }
+    },
+    "40": {
+      "$type": "dimension",
+      "$value": "160px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/40"
+      }
+    },
+    "44": {
+      "$type": "dimension",
+      "$value": "176px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/44"
+      }
+    },
+    "48": {
+      "$type": "dimension",
+      "$value": "192px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/48"
+      }
+    },
+    "52": {
+      "$type": "dimension",
+      "$value": "208px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/52"
+      }
+    },
+    "56": {
+      "$type": "dimension",
+      "$value": "224px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/56"
+      }
+    },
+    "60": {
+      "$type": "dimension",
+      "$value": "240px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/60"
+      }
+    },
+    "64": {
+      "$type": "dimension",
+      "$value": "256px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/64"
+      }
+    },
+    "72": {
+      "$type": "dimension",
+      "$value": "288px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/72"
+      }
+    },
+    "80": {
+      "$type": "dimension",
+      "$value": "320px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/80"
+      }
+    },
+    "96": {
+      "$type": "dimension",
+      "$value": "384px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/96"
+      }
+    },
+    "1px": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/1px"
+      }
+    },
+    "0-5": {
+      "$type": "dimension",
+      "$value": "2px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/0_5"
+      }
+    },
+    "1-5": {
+      "$type": "dimension",
+      "$value": "6px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/1_5"
+      }
+    },
+    "2-5": {
+      "$type": "dimension",
+      "$value": "10px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/2_5"
+      }
+    },
+    "3-5": {
+      "$type": "dimension",
+      "$value": "14px",
+      "$extensions": {
+        "dct.figma": "spacing:spacing/3_5"
+      }
+    },
+    "icon": {
+      "xs": {
+        "$type": "dimension",
+        "$value": "12px",
+        "$extensions": {
+          "dct.figma": "spacing:icon/xs"
+        }
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "14px",
+        "$extensions": {
+          "dct.figma": "spacing:icon/sm"
+        }
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "16px",
+        "$extensions": {
+          "dct.figma": "spacing:icon/md"
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "20px",
+        "$extensions": {
+          "dct.figma": "spacing:icon/lg"
+        }
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "24px",
+        "$extensions": {
+          "dct.figma": "spacing:icon/xl"
+        }
+      },
+      "2xl": {
+        "$type": "dimension",
+        "$value": "32px",
+        "$extensions": {
+          "dct.figma": "spacing:icon/2xl"
+        }
+      }
+    }
+  }
+}

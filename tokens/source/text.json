@@ -1,0 +1,411 @@
+{
+  "text": {
+    "display": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{font.family.display}",
+        "$extensions": {
+          "dct.figma": "text:display/family"
+        }
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.6xl}",
+        "$extensions": {
+          "dct.figma": "text:display/size"
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.semibold}",
+        "$extensions": {
+          "dct.figma": "text:display/weight"
+        }
+      },
+      "leading": {
+        "$type": "number",
+        "$value": "{font.line-height.tight}",
+        "$extensions": {
+          "dct.figma": "text:display/leading"
+        }
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": "{font.letter-spacing.tight}",
+        "$extensions": {
+          "dct.figma": "text:display/tracking"
+        }
+      }
+    },
+    "h1": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{font.family.display}",
+        "$extensions": {
+          "dct.figma": "text:h1/family"
+        }
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.5xl}",
+        "$extensions": {
+          "dct.figma": "text:h1/size"
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.medium}",
+        "$extensions": {
+          "dct.figma": "text:h1/weight"
+        }
+      },
+      "leading": {
+        "$type": "number",
+        "$value": "{font.line-height.tight}",
+        "$extensions": {
+          "dct.figma": "text:h1/leading"
+        }
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": "{font.letter-spacing.tight}",
+        "$extensions": {
+          "dct.figma": "text:h1/tracking"
+        }
+      }
+    },
+    "h2": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{font.family.display}",
+        "$extensions": {
+          "dct.figma": "text:h2/family"
+        }
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.4xl}",
+        "$extensions": {
+          "dct.figma": "text:h2/size"
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.medium}",
+        "$extensions": {
+          "dct.figma": "text:h2/weight"
+        }
+      },
+      "leading": {
+        "$type": "number",
+        "$value": "{font.line-height.tight}",
+        "$extensions": {
+          "dct.figma": "text:h2/leading"
+        }
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": "{font.letter-spacing.tight}",
+        "$extensions": {
+          "dct.figma": "text:h2/tracking"
+        }
+      }
+    },
+    "h3": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{font.family.display}",
+        "$extensions": {
+          "dct.figma": "text:h3/family"
+        }
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.3xl}",
+        "$extensions": {
+          "dct.figma": "text:h3/size"
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.medium}",
+        "$extensions": {
+          "dct.figma": "text:h3/weight"
+        }
+      },
+      "leading": {
+        "$type": "number",
+        "$value": "{font.line-height.snug}",
+        "$extensions": {
+          "dct.figma": "text:h3/leading"
+        }
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": "{font.letter-spacing.tight}",
+        "$extensions": {
+          "dct.figma": "text:h3/tracking"
+        }
+      }
+    },
+    "title": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{font.family.display}",
+        "$extensions": {
+          "dct.figma": "text:title/family"
+        }
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.2xl}",
+        "$extensions": {
+          "dct.figma": "text:title/size"
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.medium}",
+        "$extensions": {
+          "dct.figma": "text:title/weight"
+        }
+      },
+      "leading": {
+        "$type": "number",
+        "$value": "{font.line-height.snug}",
+        "$extensions": {
+          "dct.figma": "text:title/leading"
+        }
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": "{font.letter-spacing.tight}",
+        "$extensions": {
+          "dct.figma": "text:title/tracking"
+        }
+      }
+    },
+    "subtitle": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{font.family.sans}",
+        "$extensions": {
+          "dct.figma": "text:subtitle/family"
+        }
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.xl}",
+        "$extensions": {
+          "dct.figma": "text:subtitle/size"
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.regular}",
+        "$extensions": {
+          "dct.figma": "text:subtitle/weight"
+        }
+      },
+      "leading": {
+        "$type": "number",
+        "$value": "{font.line-height.normal}",
+        "$extensions": {
+          "dct.figma": "text:subtitle/leading"
+        }
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": "{font.letter-spacing.normal}",
+        "$extensions": {
+          "dct.figma": "text:subtitle/tracking"
+        }
+      }
+    },
+    "body-lg": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{font.family.sans}",
+        "$extensions": {
+          "dct.figma": "text:body-lg/family"
+        }
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.lg}",
+        "$extensions": {
+          "dct.figma": "text:body-lg/size"
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.regular}",
+        "$extensions": {
+          "dct.figma": "text:body-lg/weight"
+        }
+      },
+      "leading": {
+        "$type": "number",
+        "$value": "{font.line-height.relaxed}",
+        "$extensions": {
+          "dct.figma": "text:body-lg/leading"
+        }
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": "{font.letter-spacing.normal}",
+        "$extensions": {
+          "dct.figma": "text:body-lg/tracking"
+        }
+      }
+    },
+    "body": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{font.family.sans}",
+        "$extensions": {
+          "dct.figma": "text:body/family"
+        }
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.base}",
+        "$extensions": {
+          "dct.figma": "text:body/size"
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.regular}",
+        "$extensions": {
+          "dct.figma": "text:body/weight"
+        }
+      },
+      "leading": {
+        "$type": "number",
+        "$value": "{font.line-height.normal}",
+        "$extensions": {
+          "dct.figma": "text:body/leading"
+        }
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": "{font.letter-spacing.normal}",
+        "$extensions": {
+          "dct.figma": "text:body/tracking"
+        }
+      }
+    },
+    "body-sm": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{font.family.sans}",
+        "$extensions": {
+          "dct.figma": "text:body sm/family"
+        }
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.sm}",
+        "$extensions": {
+          "dct.figma": "text:body sm/size"
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.regular}",
+        "$extensions": {
+          "dct.figma": "text:body sm/weight"
+        }
+      },
+      "leading": {
+        "$type": "number",
+        "$value": "{font.line-height.normal}",
+        "$extensions": {
+          "dct.figma": "text:body sm/leading"
+        }
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": "{font.letter-spacing.normal}",
+        "$extensions": {
+          "dct.figma": "text:body sm/tracking"
+        }
+      }
+    },
+    "label": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{font.family.sans}",
+        "$extensions": {
+          "dct.figma": "text:label/family"
+        }
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.sm}",
+        "$extensions": {
+          "dct.figma": "text:label/size"
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.medium}",
+        "$extensions": {
+          "dct.figma": "text:label/weight"
+        }
+      },
+      "leading": {
+        "$type": "number",
+        "$value": "{font.line-height.snug}",
+        "$extensions": {
+          "dct.figma": "text:label/leading"
+        }
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": "{font.letter-spacing.wide}",
+        "$extensions": {
+          "dct.figma": "text:label/tracking"
+        }
+      }
+    },
+    "caption": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{font.family.sans}",
+        "$extensions": {
+          "dct.figma": "text:caption/family"
+        }
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.2xs}",
+        "$extensions": {
+          "dct.figma": "text:caption/size"
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.medium}",
+        "$extensions": {
+          "dct.figma": "text:caption/weight"
+        }
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": "{font.line-height.snug}",
+        "$extensions": {
+          "dct.figma": "text:caption/line-height"
+        }
+      },
+      "letter-spacing": {
+        "$type": "dimension",
+        "$value": "{font.letter-spacing.normal}",
+        "$extensions": {
+          "dct.figma": "text:caption/letter-spacing"
+        }
+      }
+    }
+  }
+}

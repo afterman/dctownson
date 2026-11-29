@@ -1,0 +1,494 @@
+{
+  "color": {
+    "accent": {
+      "50": {
+        "$type": "color",
+        "$value": "#fff6e9",
+        "$extensions": {
+          "dct.figma": "color:accent/50"
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#ffebcb",
+        "$extensions": {
+          "dct.figma": "color:accent/100"
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#ffddae",
+        "$extensions": {
+          "dct.figma": "color:accent/200"
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#ffc172",
+        "$extensions": {
+          "dct.figma": "color:accent/300"
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#f69200",
+        "$extensions": {
+          "dct.figma": "color:accent/400"
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#f58c00",
+        "$extensions": {
+          "dct.figma": "color:accent/500"
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#bc4b2f",
+        "$extensions": {
+          "dct.figma": "color:accent/600"
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#a23e24",
+        "$extensions": {
+          "dct.figma": "color:accent/700"
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#85311c",
+        "$extensions": {
+          "dct.figma": "color:accent/800"
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#6a2716",
+        "$extensions": {
+          "dct.figma": "color:accent/900"
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#431810",
+        "$extensions": {
+          "dct.figma": "color:accent/950"
+        }
+      }
+    },
+    "blue": {
+      "50": {
+        "$type": "color",
+        "$value": "#fdfdfe",
+        "$extensions": {
+          "dct.figma": "color:blue/50"
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#f7f9ff",
+        "$extensions": {
+          "dct.figma": "color:blue/100"
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#edf2fe",
+        "$extensions": {
+          "dct.figma": "color:blue/200"
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#dfeaff",
+        "$extensions": {
+          "dct.figma": "color:blue/300"
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#d0dfff",
+        "$extensions": {
+          "dct.figma": "color:blue/400"
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#bdd1ff",
+        "$extensions": {
+          "dct.figma": "color:blue/500"
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#a6bff9",
+        "$extensions": {
+          "dct.figma": "color:blue/600"
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#87a5ef",
+        "$extensions": {
+          "dct.figma": "color:blue/700"
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#3d63dd",
+        "$extensions": {
+          "dct.figma": "color:blue/800"
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#3657c3",
+        "$extensions": {
+          "dct.figma": "color:blue/900"
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#395bc7",
+        "$extensions": {
+          "dct.figma": "color:blue/950"
+        }
+      }
+    },
+    "gray": {
+      "50": {
+        "$type": "color",
+        "$value": "#fbfaf6",
+        "$extensions": {
+          "dct.figma": "color:gray/50"
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#f3eee4",
+        "$extensions": {
+          "dct.figma": "color:gray/100"
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#eae4d9",
+        "$extensions": {
+          "dct.figma": "color:gray/200"
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#ded7c8",
+        "$extensions": {
+          "dct.figma": "color:gray/300"
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#b8b0a0",
+        "$extensions": {
+          "dct.figma": "color:gray/400"
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#8a8478",
+        "$extensions": {
+          "dct.figma": "color:gray/500"
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#6b6257",
+        "$extensions": {
+          "dct.figma": "color:gray/600"
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#4a453c",
+        "$extensions": {
+          "dct.figma": "color:gray/700"
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#2a2620",
+        "$extensions": {
+          "dct.figma": "color:gray/800"
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#1b1712",
+        "$extensions": {
+          "dct.figma": "color:gray/900"
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#120f0b",
+        "$extensions": {
+          "dct.figma": "color:gray/950"
+        }
+      }
+    },
+    "red": {
+      "50": {
+        "$type": "color",
+        "$value": "#fff5f5",
+        "$extensions": {
+          "dct.figma": "color:red/50"
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#ffe3e3",
+        "$extensions": {
+          "dct.figma": "color:red/100"
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#ffc9c9",
+        "$extensions": {
+          "dct.figma": "color:red/200"
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#ffa8a8",
+        "$extensions": {
+          "dct.figma": "color:red/300"
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#ff8787",
+        "$extensions": {
+          "dct.figma": "color:red/400"
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#ff6b6b",
+        "$extensions": {
+          "dct.figma": "color:red/500"
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#fa5252",
+        "$extensions": {
+          "dct.figma": "color:red/600"
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#f03e3e",
+        "$extensions": {
+          "dct.figma": "color:red/700"
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#e03131",
+        "$extensions": {
+          "dct.figma": "color:red/800"
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#c92a2a",
+        "$extensions": {
+          "dct.figma": "color:red/900"
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#a61e1e",
+        "$extensions": {
+          "dct.figma": "color:red/950"
+        }
+      }
+    },
+    "green": {
+      "50": {
+        "$type": "color",
+        "$value": "#f0fdf4",
+        "$extensions": {
+          "dct.figma": "color:green/50"
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#dcfce7",
+        "$extensions": {
+          "dct.figma": "color:green/100"
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#bbf7d0",
+        "$extensions": {
+          "dct.figma": "color:green/200"
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#86efac",
+        "$extensions": {
+          "dct.figma": "color:green/300"
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#4ade80",
+        "$extensions": {
+          "dct.figma": "color:green/400"
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#22c55e",
+        "$extensions": {
+          "dct.figma": "color:green/500"
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#16a34a",
+        "$extensions": {
+          "dct.figma": "color:green/600"
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#15803d",
+        "$extensions": {
+          "dct.figma": "color:green/700"
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#166534",
+        "$extensions": {
+          "dct.figma": "color:green/800"
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#14532d",
+        "$extensions": {
+          "dct.figma": "color:green/900"
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#052e16",
+        "$extensions": {
+          "dct.figma": "color:green/950"
+        }
+      }
+    },
+    "yellow": {
+      "50": {
+        "$type": "color",
+        "$value": "#fffbeb",
+        "$extensions": {
+          "dct.figma": "color:yellow/50"
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#fef3c7",
+        "$extensions": {
+          "dct.figma": "color:yellow/100"
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#fde68a",
+        "$extensions": {
+          "dct.figma": "color:yellow/200"
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#fcd34d",
+        "$extensions": {
+          "dct.figma": "color:yellow/300"
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#fbbf24",
+        "$extensions": {
+          "dct.figma": "color:yellow/400"
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#f59e0b",
+        "$extensions": {
+          "dct.figma": "color:yellow/500"
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#d97706",
+        "$extensions": {
+          "dct.figma": "color:yellow/600"
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#b45309",
+        "$extensions": {
+          "dct.figma": "color:yellow/700"
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#92400e",
+        "$extensions": {
+          "dct.figma": "color:yellow/800"
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#78350f",
+        "$extensions": {
+          "dct.figma": "color:yellow/900"
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#451a03",
+        "$extensions": {
+          "dct.figma": "color:yellow/950"
+        }
+      }
+    },
+    "static": {
+      "white": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$extensions": {
+          "dct.figma": "color:static/white"
+        }
+      },
+      "black": {
+        "$type": "color",
+        "$value": "#000000",
+        "$extensions": {
+          "dct.figma": "color:static/black"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "font": {
+    "family": {
+      "sans": {
+        "$type": "fontFamily",
+        "$value": "Inter",
+        "$extensions": {
+          "dct.figma": "font:family/sans"
+        }
+      },
+      "display": {
+        "$type": "fontFamily",
+        "$value": "Space Grotesk",
+        "$extensions": {
+          "dct.figma": "font:family/display"
+        }
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": "Inconsolata",
+        "$extensions": {
+          "dct.figma": "font:family/mono"
+        }
+      }
+    },
+    "size": {
+      "2xs": {
+        "$type": "dimension",
+        "$value": "10px",
+        "$extensions": {
+          "dct.figma": "font:size/2xs"
+        }
+      },
+      "xs": {
+        "$type": "dimension",
+        "$value": "12px",
+        "$extensions": {
+          "dct.figma": "font:size/xs"
+        }
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "14px",
+        "$extensions": {
+          "dct.figma": "font:size/sm"
+        }
+      },
+      "base": {
+        "$type": "dimension",
+        "$value": "16px",
+        "$extensions": {
+          "dct.figma": "font:size/base"
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "18px",
+        "$extensions": {
+          "dct.figma": "font:size/lg"
+        }
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "20px",
+        "$extensions": {
+          "dct.figma": "font:size/xl"
+        }
+      },
+      "2xl": {
+        "$type": "dimension",
+        "$value": "24px",
+        "$extensions": {
+          "dct.figma": "font:size/2xl"
+        }
+      },
+      "3xl": {
+        "$type": "dimension",
+        "$value": "30px",
+        "$extensions": {
+          "dct.figma": "font:size/3xl"
+        }
+      },
+      "4xl": {
+        "$type": "dimension",
+        "$value": "36px",
+        "$extensions": {
+          "dct.figma": "font:size/4xl"
+        }
+      },
+      "5xl": {
+        "$type": "dimension",
+        "$value": "48px",
+        "$extensions": {
+          "dct.figma": "font:size/5xl"
+        }
+      },
+      "6xl": {
+        "$type": "dimension",
+        "$value": "60px",
+        "$extensions": {
+          "dct.figma": "font:size/6xl"
+        }
+      },
+      "7xl": {
+        "$type": "dimension",
+        "$value": "72px",
+        "$extensions": {
+          "dct.figma": "font:size/7xl"
+        }
+      },
+      "8xl": {
+        "$type": "dimension",
+        "$value": "96px",
+        "$extensions": {
+          "dct.figma": "font:size/8xl"
+        }
+      },
+      "9xl": {
+        "$type": "dimension",
+        "$value": "128px",
+        "$extensions": {
+          "dct.figma": "font:size/9xl"
+        }
+      }
+    },
+    "weight": {
+      "thin": {
+        "$type": "fontWeight",
+        "$value": 100,
+        "$extensions": {
+          "dct.figma": "font:weight/thin"
+        }
+      },
+      "extralight": {
+        "$type": "fontWeight",
+        "$value": 200,
+        "$extensions": {
+          "dct.figma": "font:weight/extralight"
+        }
+      },
+      "light": {
+        "$type": "fontWeight",
+        "$value": 300,
+        "$extensions": {
+          "dct.figma": "font:weight/light"
+        }
+      },
+      "regular": {
+        "$type": "fontWeight",
+        "$value": 400,
+        "$extensions": {
+          "dct.figma": "font:weight/regular"
+        }
+      },
+      "medium": {
+        "$type": "fontWeight",
+        "$value": 500,
+        "$extensions": {
+          "dct.figma": "font:weight/medium"
+        }
+      },
+      "semibold": {
+        "$type": "fontWeight",
+        "$value": 600,
+        "$extensions": {
+          "dct.figma": "font:weight/semibold"
+        }
+      },
+      "bold": {
+        "$type": "fontWeight",
+        "$value": 700,
+        "$extensions": {
+          "dct.figma": "font:weight/bold"
+        }
+      },
+      "extrabold": {
+        "$type": "fontWeight",
+        "$value": 800,
+        "$extensions": {
+          "dct.figma": "font:weight/extrabold"
+        }
+      },
+      "black": {
+        "$type": "fontWeight",
+        "$value": 900,
+        "$extensions": {
+          "dct.figma": "font:weight/black"
+        }
+      }
+    },
+    "letter-spacing": {
+      "tighter": {
+        "$type": "dimension",
+        "$value": "-1.2px",
+        "$extensions": {
+          "dct.figma": "font:letter-spacing/tighter"
+        }
+      },
+      "tight": {
+        "$type": "dimension",
+        "$value": "-0.6px",
+        "$extensions": {
+          "dct.figma": "font:letter-spacing/tight"
+        }
+      },
+      "normal": {
+        "$type": "dimension",
+        "$value": "0px",
+        "$extensions": {
+          "dct.figma": "font:letter-spacing/normal"
+        }
+      },
+      "wide": {
+        "$type": "dimension",
+        "$value": "0.4px",
+        "$extensions": {
+          "dct.figma": "font:letter-spacing/wide"
+        }
+      },
+      "wider": {
+        "$type": "dimension",
+        "$value": "1.6px",
+        "$extensions": {
+          "dct.figma": "font:letter-spacing/wider"
+        }
+      },
+      "widest": {
+        "$type": "dimension",
+        "$value": "2.4px",
+        "$extensions": {
+          "dct.figma": "font:letter-spacing/widest"
+        }
+      }
+    },
+    "line-height": {
+      "none": {
+        "$type": "number",
+        "$value": 1,
+        "$extensions": {
+          "dct.figma": "font:line-height/none"
+        }
+      },
+      "tight": {
+        "$type": "number",
+        "$value": 1.25,
+        "$extensions": {
+          "dct.figma": "font:line-height/tight"
+        }
+      },
+      "snug": {
+        "$type": "number",
+        "$value": 1.375,
+        "$extensions": {
+          "dct.figma": "font:line-height/snug"
+        }
+      },
+      "normal": {
+        "$type": "number",
+        "$value": 1.5,
+        "$extensions": {
+          "dct.figma": "font:line-height/normal"
+        }
+      },
+      "relaxed": {
+        "$type": "number",
+        "$value": 1.625,
+        "$extensions": {
+          "dct.figma": "font:line-height/relaxed"
+        }
+      },
+      "auto": {
+        "$type": "string",
+        "$value": "Auto",
+        "$extensions": {
+          "dct.figma": "font:line-height/auto"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,713 @@
+{
+  "bg": {
+    "default": {
+      "$type": "color",
+      "$value": "{color.gray.50}",
+      "$extensions": {
+        "dct.modes": {
+          "dark": "{color.gray.950}"
+        },
+        "dct.figma": "sys:color/bg/default"
+      }
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{color.gray.100}",
+      "$extensions": {
+        "dct.modes": {
+          "dark": "{color.gray.900}"
+        },
+        "dct.figma": "sys:color/bg/subtle"
+      }
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{color.gray.200}",
+      "$extensions": {
+        "dct.modes": {
+          "dark": "{color.gray.800}"
+        },
+        "dct.figma": "sys:color/bg/muted"
+      }
+    }
+  },
+  "fg": {
+    "default": {
+      "$type": "color",
+      "$value": "{color.gray.950}",
+      "$extensions": {
+        "dct.modes": {
+          "dark": "{color.gray.200}"
+        },
+        "dct.figma": "sys:color/fg/default"
+      }
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{color.gray.800}",
+      "$extensions": {
+        "dct.modes": {
+          "dark": "{color.gray.300}"
+        },
+        "dct.figma": "sys:color/fg/muted"
+      }
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{color.gray.600}",
+      "$extensions": {
+        "dct.modes": {
+          "dark": "{color.gray.400}"
+        },
+        "dct.figma": "sys:color/fg/subtle"
+      }
+    },
+    "disabled": {
+      "$type": "color",
+      "$value": "{color.gray.400}",
+      "$extensions": {
+        "dct.modes": {
+          "dark": "{color.gray.500}"
+        },
+        "dct.figma": "sys:color/fg/disabled"
+      }
+    },
+    "on-accent": {
+      "$type": "color",
+      "$value": "{color.gray.50}",
+      "$extensions": {
+        "dct.figma": "sys:color/fg/onAccent"
+      }
+    }
+  },
+  "border": {
+    "default": {
+      "$type": "color",
+      "$value": "{color.gray.300}",
+      "$extensions": {
+        "dct.modes": {
+          "dark": "{color.gray.700}"
+        },
+        "dct.figma": "sys:color/border/default"
+      }
+    },
+    "strong": {
+      "$type": "color",
+      "$value": "{color.gray.500}",
+      "$extensions": {
+        "dct.figma": "sys:color/border/strong"
+      }
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{color.gray.200}",
+      "$extensions": {
+        "dct.modes": {
+          "dark": "{color.gray.800}"
+        },
+        "dct.figma": "sys:color/border/muted"
+      }
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "{color.accent.600}",
+      "$extensions": {
+        "dct.modes": {
+          "dark": "{color.accent.500}"
+        },
+        "dct.figma": "sys:color/border/accent"
+      }
+    }
+  },
+  "accent": {
+    "default": {
+      "$type": "color",
+      "$value": "{color.accent.600}",
+      "$extensions": {
+        "dct.modes": {
+          "dark": "{color.accent.500}"
+        },
+        "dct.figma": "sys:color/accent/default"
+      }
+    },
+    "hover": {
+      "$type": "color",
+      "$value": "{color.accent.700}",
+      "$extensions": {
+        "dct.figma": "sys:color/accent/hover"
+      }
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{color.accent.300}",
+      "$extensions": {
+        "dct.modes": {
+          "dark": "{color.accent.900}"
+        },
+        "dct.figma": "sys:color/accent/muted"
+      }
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{color.accent.100}",
+      "$extensions": {
+        "dct.modes": {
+          "dark": "{color.accent.950}"
+        },
+        "dct.figma": "sys:color/accent/subtle"
+      }
+    },
+    "foreground": {
+      "$type": "color",
+      "$value": "{color.accent.600}",
+      "$extensions": {
+        "dct.modes": {
+          "dark": "{color.accent.400}"
+        },
+        "dct.figma": "sys:color/accent/foreground"
+      }
+    }
+  },
+  "surface": {
+    "default": {
+      "$type": "color",
+      "$value": "{color.gray.50}",
+      "$extensions": {
+        "dct.modes": {
+          "dark": "{color.gray.950}"
+        },
+        "dct.figma": "sys:color/surface/default"
+      }
+    },
+    "raised": {
+      "$type": "color",
+      "$value": "{color.gray.100}",
+      "$extensions": {
+        "dct.modes": {
+          "dark": "{color.gray.800}"
+        },
+        "dct.figma": "sys:color/surface/raised"
+      }
+    },
+    "overlay": {
+      "$type": "color",
+      "$value": "{color.gray.200}",
+      "$extensions": {
+        "dct.modes": {
+          "dark": "{color.gray.700}"
+        },
+        "dct.figma": "sys:color/surface/overlay"
+      }
+    }
+  },
+  "state": {
+    "focus": {
+      "$type": "color",
+      "$value": "{color.accent.600}",
+      "$extensions": {
+        "dct.modes": {
+          "dark": "{color.accent.400}"
+        },
+        "dct.figma": "sys:color/state/focus"
+      }
+    },
+    "disabled": {
+      "bg": {
+        "$type": "color",
+        "$value": "{bg.muted}",
+        "$extensions": {
+          "dct.figma": "sys:color/state/disabled/bg"
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{fg.subtle}",
+        "$extensions": {
+          "dct.modes": {
+            "dark": "{fg.disabled}"
+          },
+          "dct.figma": "sys:color/state/disabled/text"
+        }
+      }
+    }
+  },
+  "danger": {
+    "default": {
+      "$type": "color",
+      "$value": "{color.red.800}",
+      "$extensions": {
+        "dct.figma": "sys:color/danger/default"
+      }
+    },
+    "hover": {
+      "$type": "color",
+      "$value": "{color.red.900}",
+      "$extensions": {
+        "dct.figma": "sys:color/danger/hover"
+      }
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{color.red.100}",
+      "$extensions": {
+        "dct.modes": {
+          "dark": "{color.red.950}"
+        },
+        "dct.figma": "sys:color/danger/muted"
+      }
+    },
+    "foreground": {
+      "$type": "color",
+      "$value": "{color.red.700}",
+      "$extensions": {
+        "dct.modes": {
+          "dark": "{color.red.200}"
+        },
+        "dct.figma": "sys:color/danger/foreground"
+      }
+    },
+    "on-danger": {
+      "$type": "color",
+      "$value": "{color.static.white}",
+      "$extensions": {
+        "dct.figma": "sys:color/danger/onDanger"
+      }
+    }
+  },
+  "status": {
+    "success": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.green.100}",
+        "$extensions": {
+          "dct.modes": {
+            "dark": "{color.green.950}"
+          },
+          "dct.figma": "sys:color/status/success/bg"
+        }
+      },
+      "bg-subtle": {
+        "$type": "color",
+        "$value": "{color.green.50}",
+        "$extensions": {
+          "dct.modes": {
+            "dark": "{color.green.900}"
+          },
+          "dct.figma": "sys:color/status/success/bg-subtle"
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.green.300}",
+        "$extensions": {
+          "dct.modes": {
+            "dark": "{color.green.700}"
+          },
+          "dct.figma": "sys:color/status/success/border"
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.green.950}",
+        "$extensions": {
+          "dct.modes": {
+            "dark": "{color.green.50}"
+          },
+          "dct.figma": "sys:color/status/success/text"
+        }
+      },
+      "text-muted": {
+        "$type": "color",
+        "$value": "{color.green.900}",
+        "$extensions": {
+          "dct.modes": {
+            "dark": "{color.green.100}"
+          },
+          "dct.figma": "sys:color/status/success/text-muted"
+        }
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{icon.success}",
+        "$extensions": {
+          "dct.figma": "sys:color/status/success/icon"
+        }
+      },
+      "solid": {
+        "$type": "color",
+        "$value": "{color.green.600}",
+        "$extensions": {
+          "dct.modes": {
+            "dark": "{color.green.500}"
+          },
+          "dct.figma": "sys:color/status/success/solid"
+        }
+      },
+      "on-solid": {
+        "$type": "color",
+        "$value": "{color.static.white}",
+        "$extensions": {
+          "dct.figma": "sys:color/status/success/onSolid"
+        }
+      }
+    },
+    "warning": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.yellow.100}",
+        "$extensions": {
+          "dct.modes": {
+            "dark": "{color.yellow.950}"
+          },
+          "dct.figma": "sys:color/status/warning/bg"
+        }
+      },
+      "bg-subtle": {
+        "$type": "color",
+        "$value": "{color.yellow.50}",
+        "$extensions": {
+          "dct.modes": {
+            "dark": "{color.yellow.900}"
+          },
+          "dct.figma": "sys:color/status/warning/bg-subtle"
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.yellow.300}",
+        "$extensions": {
+          "dct.modes": {
+            "dark": "{color.yellow.700}"
+          },
+          "dct.figma": "sys:color/status/warning/border"
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.yellow.950}",
+        "$extensions": {
+          "dct.modes": {
+            "dark": "{color.yellow.50}"
+          },
+          "dct.figma": "sys:color/status/warning/text"
+        }
+      },
+      "text-muted": {
+        "$type": "color",
+        "$value": "{color.yellow.900}",
+        "$extensions": {
+          "dct.modes": {
+            "dark": "{color.yellow.100}"
+          },
+          "dct.figma": "sys:color/status/warning/text-muted"
+        }
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{color.yellow.600}",
+        "$extensions": {
+          "dct.modes": {
+            "dark": "{color.yellow.400}"
+          },
+          "dct.figma": "sys:color/status/warning/icon"
+        }
+      },
+      "solid": {
+        "$type": "color",
+        "$value": "{color.yellow.500}",
+        "$extensions": {
+          "dct.modes": {
+            "dark": "{color.yellow.400}"
+          },
+          "dct.figma": "sys:color/status/warning/solid"
+        }
+      },
+      "on-solid": {
+        "$type": "color",
+        "$value": "{color.static.black}",
+        "$extensions": {
+          "dct.figma": "sys:color/status/warning/onSolid"
+        }
+      }
+    },
+    "error": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.red.100}",
+        "$extensions": {
+          "dct.modes": {
+            "dark": "{color.red.950}"
+          },
+          "dct.figma": "sys:color/status/error/bg"
+        }
+      },
+      "bg-subtle": {
+        "$type": "color",
+        "$value": "{color.red.50}",
+        "$extensions": {
+          "dct.modes": {
+            "dark": "{color.red.900}"
+          },
+          "dct.figma": "sys:color/status/error/bg-subtle"
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.red.300}",
+        "$extensions": {
+          "dct.modes": {
+            "dark": "{color.red.700}"
+          },
+          "dct.figma": "sys:color/status/error/border"
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.red.950}",
+        "$extensions": {
+          "dct.modes": {
+            "dark": "{color.gray.50}"
+          },
+          "dct.figma": "sys:color/status/error/text"
+        }
+      },
+      "text-muted": {
+        "$type": "color",
+        "$value": "{color.red.900}",
+        "$extensions": {
+          "dct.modes": {
+            "dark": "{color.gray.300}"
+          },
+          "dct.figma": "sys:color/status/error/text-muted"
+        }
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{color.red.700}",
+        "$extensions": {
+          "dct.modes": {
+            "dark": "{color.red.400}"
+          },
+          "dct.figma": "sys:color/status/error/icon"
+        }
+      },
+      "solid": {
+        "$type": "color",
+        "$value": "{color.red.600}",
+        "$extensions": {
+          "dct.modes": {
+            "dark": "{color.red.500}"
+          },
+          "dct.figma": "sys:color/status/error/solid"
+        }
+      },
+      "on-solid": {
+        "$type": "color",
+        "$value": "{color.static.white}",
+        "$extensions": {
+          "dct.figma": "sys:color/status/error/onSolid"
+        }
+      }
+    },
+    "info": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.blue.100}",
+        "$extensions": {
+          "dct.modes": {
+            "dark": "{color.blue.950}"
+          },
+          "dct.figma": "sys:color/status/info/bg"
+        }
+      },
+      "bg-subtle": {
+        "$type": "color",
+        "$value": "{color.blue.50}",
+        "$extensions": {
+          "dct.modes": {
+            "dark": "{color.blue.900}"
+          },
+          "dct.figma": "sys:color/status/info/bg-subtle"
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.blue.300}",
+        "$extensions": {
+          "dct.modes": {
+            "dark": "{color.blue.700}"
+          },
+          "dct.figma": "sys:color/status/info/border"
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.blue.900}",
+        "$extensions": {
+          "dct.modes": {
+            "dark": "{color.blue.50}"
+          },
+          "dct.figma": "sys:color/status/info/text"
+        }
+      },
+      "text-muted": {
+        "$type": "color",
+        "$value": "{color.blue.900}",
+        "$extensions": {
+          "dct.modes": {
+            "dark": "{color.blue.600}"
+          },
+          "dct.figma": "sys:color/status/info/text-muted"
+        }
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{color.blue.950}",
+        "$extensions": {
+          "dct.modes": {
+            "dark": "{color.blue.800}"
+          },
+          "dct.figma": "sys:color/status/info/icon"
+        }
+      },
+      "solid": {
+        "$type": "color",
+        "$value": "{color.blue.600}",
+        "$extensions": {
+          "dct.modes": {
+            "dark": "{color.blue.500}"
+          },
+          "dct.figma": "sys:color/status/info/solid"
+        }
+      },
+      "on-solid": {
+        "$type": "color",
+        "$value": "{color.static.white}",
+        "$extensions": {
+          "dct.figma": "sys:color/status/info/onSolid"
+        }
+      }
+    }
+  },
+  "icon": {
+    "default": {
+      "$type": "color",
+      "$value": "{color.gray.900}",
+      "$extensions": {
+        "dct.modes": {
+          "dark": "{color.gray.50}"
+        },
+        "dct.figma": "sys:color/icon/default"
+      }
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{color.gray.700}",
+      "$extensions": {
+        "dct.modes": {
+          "dark": "{color.gray.400}"
+        },
+        "dct.figma": "sys:color/icon/muted"
+      }
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{color.gray.600}",
+      "$extensions": {
+        "dct.figma": "sys:color/icon/subtle"
+      }
+    },
+    "disabled": {
+      "$type": "color",
+      "$value": "{color.gray.500}",
+      "$extensions": {
+        "dct.modes": {
+          "dark": "{color.gray.700}"
+        },
+        "dct.figma": "sys:color/icon/disabled"
+      }
+    },
+    "on-accent": {
+      "$type": "color",
+      "$value": "{color.gray.50}",
+      "$extensions": {
+        "dct.modes": {
+          "dark": "{color.static.white}"
+        },
+        "dct.figma": "sys:color/icon/onAccent"
+      }
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "{color.accent.600}",
+      "$extensions": {
+        "dct.modes": {
+          "dark": "{color.accent.400}"
+        },
+        "dct.figma": "sys:color/icon/accent"
+      }
+    },
+    "success": {
+      "$type": "color",
+      "$value": "{color.green.600}",
+      "$extensions": {
+        "dct.modes": {
+          "dark": "{color.green.400}"
+        },
+        "dct.figma": "sys:color/icon/success"
+      }
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "{color.yellow.600}",
+      "$extensions": {
+        "dct.modes": {
+          "dark": "{color.yellow.400}"
+        },
+        "dct.figma": "sys:color/icon/warning"
+      }
+    },
+    "error": {
+      "$type": "color",
+      "$value": "{color.red.600}",
+      "$extensions": {
+        "dct.modes": {
+          "dark": "{color.red.400}"
+        },
+        "dct.figma": "sys:color/icon/error"
+      }
+    },
+    "info": {
+      "$type": "color",
+      "$value": "{color.blue.950}",
+      "$extensions": {
+        "dct.modes": {
+          "dark": "{color.blue.800}"
+        },
+        "dct.figma": "sys:color/icon/info"
+      }
+    }
+  },
+  "static": {
+    "base": {
+      "$type": "color",
+      "$value": "{color.static.white}",
+      "$extensions": {
+        "dct.modes": {
+          "dark": "{color.static.black}"
+        },
+        "dct.figma": "sys:static/base"
+      }
+    },
+    "inverse": {
+      "$type": "color",
+      "$value": "{color.static.black}",
+      "$extensions": {
+        "dct.modes": {
+          "dark": "{color.static.white}"
+        },
+        "dct.figma": "sys:static/inverse"
+      }
+    }
+  }
+}
