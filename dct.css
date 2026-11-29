@@ -309,7 +309,7 @@
   :root:not([data-theme="light"]) {
     color-scheme: dark;
     --dct-border-default: var(--dct-gray-700);
-    --dct-border-muted: var(--dct-gray-900);
+    --dct-border-muted: var(--dct-gray-800);
     --dct-border-accent: var(--dct-accent-500);
     --dct-accent-default: var(--dct-accent-500);
     --dct-accent-muted: var(--dct-accent-900);

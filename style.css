@@ -474,6 +474,14 @@ site-nav {
   gap:8px;
 }
 
+/* A hairline between the contact links and the theme toggle. */
+.nav-divider {
+  width: 1px;
+  height: 16px;
+  margin: 0 4px;
+  background: var(--dct-border-strong);
+  flex-shrink: 0;
+}
 .nav-pill--back { padding: 12px; }
 
 /* The name pill: avatar and name. */
@@ -553,7 +561,7 @@ site-nav .theme-toggle svg { transition: color 0.15s ease; }
   justify-content: center;
   width: 32px;
   height: 32px;
-  border-radius: var(--dct-border-radius-full);
+  border-radius: var(--dct-border-radius-lg);
   border: none;
   outline: none;
   background: transparent;

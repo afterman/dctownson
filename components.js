@@ -85,6 +85,7 @@ class SiteNav extends HTMLElement {
                   <path d="M9 17l6 0" />
                 </svg>
               </dct-button>
+              <span class="nav-divider" aria-hidden="true"></span>
               ${this._themeToggleHTML()}
             </div>
           </div>
