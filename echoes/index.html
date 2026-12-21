@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Apply saved theme before first paint so dark mode doesn't flash light. -->
+  <script>try { var t = localStorage.getItem('dct-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+  <!-- Flag arrivals via the home card morph before first paint, so the hero skips its own fade (style.css "Page transition"). -->
+  <script>addEventListener('pagereveal', function (e) { if (e.viewTransition) document.documentElement.classList.add('is-arriving'); });</script>
+  <title>Echoes - dctownson.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Inconsolata:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../dct.css" />
+  <link rel="stylesheet" href="../style.css" />
+  <script src="../components.js" defer blocking="render"></script>
+  <style>
+
+    /* ── Divider ───────────────────────────────────── */
+    .cs-divider {
+      border: none;
+      border-top: 1px solid var(--dct-border-default);
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Nav -->
+  <site-nav type="casestudy" title="Echoes" depth="../"></site-nav>
+
+  <div class="page">
+
+  <div id="progress-bar"></div>
+
+  <!-- TODO: replace FIGMA_COMMUNITY_URL_HERE (two places on this page) with the real Figma Community listing URL. -->
+  <cs-hero
+    eyebrow="Side Project · Figma Plugin"
+    title="Echoes"
+    summary="A Figma plugin that repeats one shape into a live, editable line pattern."
+    image="../assets/images/cs.echoes.hero.png"
+    image-alt="The Echoes panel editing a wave pattern of 36 rounded squares">
+    <meta-tile label="Type" value="Figma plugin" icon="puzzle"></meta-tile>
+    <meta-tile label="Status" value="Live on Figma Community" icon="check"></meta-tile>
+    <meta-tile label="Source" value='<dct-button variant="link" href="https://github.com/afterman/echoes" target="_blank" rel="noopener">github.com/afterman/echoes</dct-button>' icon="code"></meta-tile>
+  </cs-hero>
+
+  <!-- Content -->
+  <div class="content anim anim-5">
+
+    <div class="cs-body">
+
+      <section class="cs-section">
+        <h2>One shape in, a pattern out</h2>
+        <p>Select a shape and Echoes copies it along a line, ring, wave or zigzag. Each copy moves, turns, grows and fades a little more than the last. Every control updates the pattern live, and selecting it later loads its settings back into the panel.</p>
+        <p>It started as the tuner I built for the line pattern behind this site, then grew into a tool anyone can use. The panel is themed with dct, my own design token system.</p>
+        <div class="img-grid cols-2">
+          <div>
+            <div class="img-wrap" data-caption="Rounded squares fanned out and faded from orange to grey">
+              <img src="../assets/images/cs.echoes.pattern.png" alt="Echoes title card with a fanned pattern of rounded squares fading from orange to grey" />
+            </div>
+            <p class="img-caption">Rounded squares fanned out and faded from orange to grey</p>
+          </div>
+          <div>
+            <div class="img-wrap" data-caption="Four paths: line, ring, wave and zigzag">
+              <img src="../assets/images/cs.echoes.paths.png" alt="The same square repeated along a line, a ring, a wave and a zigzag" />
+            </div>
+            <p class="img-caption">Four paths: line, ring, wave and zigzag</p>
+          </div>
+          <div>
+            <div class="img-wrap" data-caption="Fade: copies blend toward any colour, opacity included">
+              <img src="../assets/images/cs.echoes.fade.png" alt="Three rings of squares fading outward from cream to dark orange" />
+            </div>
+            <p class="img-caption">Fade: copies blend toward any colour, opacity included</p>
+          </div>
+          <div>
+            <div class="img-wrap" data-caption="Jitter: seeded randomness, so the same seed gives the same pattern">
+              <img src="../assets/images/cs.echoes.jitter.png" alt="A ring of squares with randomized position, rotation and size, seed 42" />
+            </div>
+            <p class="img-caption">Jitter: seeded randomness, so the same seed gives the same pattern</p>
+          </div>
+        </div>
+      </section>
+
+      <hr class="cs-divider" />
+
+      <section class="cs-section">
+        <h2>Try it</h2>
+        <p>Echoes is free. Install it from Figma Community and run it on any shape.</p>
+        <div>
+          <!-- TODO: real Figma Community URL -->
+          <dct-button href="FIGMA_COMMUNITY_URL_HERE" target="_blank" rel="noopener">Get it on Figma Community</dct-button>
+        </div>
+      </section>
+
+    </div>
+    <site-footer depth="../"></site-footer>
+
+  </div>
+
+  <script>
+    // Reading progress
+    const bar = document.getElementById('progress-bar');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+    });
+  </script>
+  </div>
+</body>
+</html>

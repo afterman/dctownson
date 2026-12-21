@@ -539,6 +539,17 @@ customElements.define('meta-tile', MetaTile);
    To change the icon used for one of the four meta fields site-
    wide, edit CS_HERO_ICONS below — every case study page picks
    it up on next load, no per-page edits needed.
+
+   Custom meta fields: a page that doesn't fit Role/Timeframe/
+   Responsibilities/Keywords (e.g. a side project) can list its own
+   <meta-tile> children instead. Each takes label, value and an icon
+   name from CS_HERO_ICONS; the tiles share the 12 columns evenly.
+   value may hold inline markup, e.g. a <dct-button variant="link">.
+
+     <cs-hero eyebrow="..." title="..." summary="..." image="...">
+       <meta-tile label="Type" value="Figma plugin" icon="puzzle"></meta-tile>
+       <meta-tile label="Status" value="Live" icon="check"></meta-tile>
+     </cs-hero>
    ============================================================ */
 
 const CS_HERO_ICONS = {
@@ -546,7 +557,12 @@ const CS_HERO_ICONS = {
   calendar: '<path d="M3 4l18 0" /><path d="M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-10" /><path d="M12 16l0 4" /><path d="M9 20l6 0" /><path d="M8 12l3 -3l2 2l3 -3" />',
   tasks: '<path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2" /><path d="M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2" /><path d="M9 14l2 2l4 -4" />',
   tags: '<path d="M7 9a2 2 0 1 1 2 -2v10a2 2 0 1 1 -2 -2h10a2 2 0 1 1 -2 2v-10a2 2 0 1 1 2 2h-10" />',
+  puzzle: '<path d="M4 7h3a1 1 0 0 0 1 -1v-1a2 2 0 0 1 4 0v1a1 1 0 0 0 1 1h3a1 1 0 0 1 1 1v3a1 1 0 0 0 1 1h1a2 2 0 0 1 0 4h-1a1 1 0 0 0 -1 1v3a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-1a2 2 0 0 0 -4 0v1a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1h1a2 2 0 0 0 0 -4h-1a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1" />',
+  check: '<path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M9 12l2 2l4 -4" />',
+  code: '<path d="M7 8l-4 4l4 4" /><path d="M17 8l4 4l-4 4" /><path d="M14 4l-4 16" />',
 };
+
+const escapeAttr = (v) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
 function csHeroIcon(name) {
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${CS_HERO_ICONS[name]}</svg>`;
@@ -565,6 +581,21 @@ class CsHero extends HTMLElement {
     const responsibilities = this.getAttribute('responsibilities') || '';
     const keywords = this.getAttribute('keywords') || '';
 
+    // Authored <meta-tile> children replace the four default fields.
+    const custom = [...this.querySelectorAll(':scope > meta-tile')].map(t => ({
+      label: t.getAttribute('label') || '',
+      value: t.getAttribute('value') || '',
+      icon: t.getAttribute('icon') || '',
+    }));
+    const span = custom.length ? Math.floor(12 / custom.length) : 3;
+    const metaTiles = custom.length
+      ? custom.map(m => `<meta-tile class="anim" style="--span: ${span};" label="${escapeAttr(m.label)}" value="${escapeAttr(m.value)}">${CS_HERO_ICONS[m.icon] ? csHeroIcon(m.icon) : ''}</meta-tile>`).join('')
+      : `
+        <meta-tile class="anim" label="Role" value="${role}">${csHeroIcon('user')}</meta-tile>
+        <meta-tile class="anim" label="Timeframe" value="${timeframe}">${csHeroIcon('calendar')}</meta-tile>
+        <meta-tile class="anim" label="Responsibilities" value="${responsibilities}">${csHeroIcon('tasks')}</meta-tile>
+        <meta-tile class="anim" label="Keywords" value="${keywords}">${csHeroIcon('tags')}</meta-tile>`;
+
     this.innerHTML = `
    
       <header class="cs-header">
@@ -576,11 +607,7 @@ class CsHero extends HTMLElement {
       <div class="hero-bleed anim anim-3" style="view-transition-name: cs-hero;">
         <img src="${image}" alt="${imageAlt}" />
       </div>
-      <div class="meta-grid">
-        <meta-tile class="anim" label="Role" value="${role}">${csHeroIcon('user')}</meta-tile>
-        <meta-tile class="anim" label="Timeframe" value="${timeframe}">${csHeroIcon('calendar')}</meta-tile>
-        <meta-tile class="anim" label="Responsibilities" value="${responsibilities}">${csHeroIcon('tasks')}</meta-tile>
-        <meta-tile class="anim" label="Keywords" value="${keywords}">${csHeroIcon('tags')}</meta-tile>
+      <div class="meta-grid">${metaTiles}
       </div>
     `;
   }
