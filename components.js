@@ -33,6 +33,10 @@ class SiteNav extends HTMLElement {
     const type  = this.getAttribute('type') || 'home';
     const title = this.getAttribute('title') || '';
     const depth = this.getAttribute('depth') || '';
+    // Case studies go back to the Work tab; a page listed under another
+    // tab passes its own, e.g. back-href="/#projects" back-label="Back to Projects".
+    this._backHref  = this.getAttribute('back-href') || '/';
+    this._backLabel = this.getAttribute('back-label') || 'Back to Work';
 
     this.innerHTML = type === 'home'
       ? this._homeNav(depth)
@@ -96,10 +100,6 @@ class SiteNav extends HTMLElement {
     return `
       <nav class="home-nav anim anim-1">
         <div class="nav-inner">
-          <div class="nav-pill nav-name anim anim-2">
-            <img class="nav-avatar" src="${depth}assets/images/dct-avatar-hike.png" alt="" />
-            <span class="hero-eyebrow">Daniel C Townson</span>
-          </div>
           ${this._navRightHTML(depth)}
         </div>
       </nav>
@@ -111,13 +111,13 @@ class SiteNav extends HTMLElement {
       <nav class="cs-nav">
         <div class="nav-inner anim anim-1">
           <div class="nav-pill nav-pill--back">
-          <dct-button variant="ghost" size="sm" href="/" aria-label="Back to Work">
+          <dct-button variant="ghost" size="sm" href="${this._backHref}" aria-label="${this._backLabel}">
             <svg slot="leading" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12l14 0" />
               <path d="M5 12l6 6" />
               <path d="M5 12l6 -6" />
             </svg>
-            <span slot="leading">Back to Work</span>
+            <span slot="leading">${this._backLabel}</span>
           </dct-button>
           </div>
           ${this._navRightHTML(depth)}
@@ -216,6 +216,85 @@ class ContactForm extends HTMLElement {
 }
 
 customElements.define('contact-form', ContactForm);
+
+/* ============================================================
+   <dct-tabs> - segmented tab bar that shows one panel at a time
+   Each <button> names its panel with aria-controls; the panels are
+   ordinary elements elsewhere on the page, shown or hidden with the
+   hidden attribute. The tab id after "tab-" is mirrored in the URL
+   hash (#projects), so a case study can link back to its own tab and
+   the browser's Back button moves between tabs. Arrow keys, Home and
+   End move between tabs (WAI-ARIA tabs pattern, automatic activation).
+
+   Usage:
+     <dct-tabs aria-label="Portfolio">
+       <button id="tab-work" aria-controls="panel-work">Work</button>
+       <button id="tab-projects" aria-controls="panel-projects">Projects</button>
+     </dct-tabs>
+     <div id="panel-work">...</div>
+     <div id="panel-projects">...</div>
+   ============================================================ */
+
+class DctTabs extends HTMLElement {
+  connectedCallback() {
+    this.setAttribute('role', 'tablist');
+    this._tabs = [...this.querySelectorAll('button[aria-controls]')];
+    this._tabs.forEach(tab => {
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('type', 'button');
+      tab.classList.add('dct-tab');
+      const panel = document.getElementById(tab.getAttribute('aria-controls'));
+      if (panel) {
+        panel.setAttribute('role', 'tabpanel');
+        panel.setAttribute('aria-labelledby', tab.id);
+        panel.setAttribute('tabindex', '0');
+      }
+      tab.addEventListener('click', () => this.select(tab, true));
+    });
+    this.addEventListener('keydown', e => this._onKey(e));
+    // Back/Forward between tab entries: an empty hash means the first tab.
+    window.addEventListener('popstate', () => { if (!this._fromHash()) this.select(this._tabs[0], false); });
+    window.addEventListener('hashchange', () => this._fromHash());
+    if (!this._fromHash()) this.select(this._tabs[0], false);
+  }
+
+  _name(tab) { return tab.id.replace(/^tab-/, ''); }
+
+  _fromHash() {
+    const name = location.hash.slice(1);
+    const tab = this._tabs.find(t => this._name(t) === name);
+    if (tab) this.select(tab, false);
+    return !!tab;
+  }
+
+  select(tab, updateHash) {
+    this._tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls'));
+      if (panel) panel.hidden = !on;
+    });
+    if (updateHash) {
+      // The first tab is the default, so it keeps the bare URL.
+      const hash = tab === this._tabs[0] ? location.pathname : '#' + this._name(tab);
+      history.pushState(null, '', hash);
+    }
+  }
+
+  _onKey(e) {
+    const i = this._tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    const last = this._tabs.length - 1;
+    const next = { ArrowRight: i === last ? 0 : i + 1, ArrowLeft: i === 0 ? last : i - 1, Home: 0, End: last }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    this._tabs[next].focus();
+    this.select(this._tabs[next], true);
+  }
+}
+
+customElements.define('dct-tabs', DctTabs);
 
 /* ============================================================
    <site-footer> — shared page footer
@@ -411,11 +490,21 @@ function initCardReveal() {
   // Hold off observing until the visitor actually scrolls, so a row
   // that happens to already be in view (tall screens, short hero)
   // doesn't reveal before the point of a scroll-triggered entrance.
-  const start = () => cards.forEach(card => observer.observe(card));
-  if (window.scrollY > 0) {
+  let started = false;
+  const start = () => {
+    if (started) return;
+    started = true;
+    cards.forEach(card => observer.observe(card));
+  };
+  // A page too short to scroll (tall screens) would never start, and
+  // picking a tab counts as engaging with the cards too.
+  const canScroll = () => document.documentElement.scrollHeight > window.innerHeight + 1;
+  if (window.scrollY > 0 || !canScroll()) {
     start();
   } else {
     window.addEventListener('scroll', start, { once: true, passive: true });
+    document.addEventListener('click', e => { if (e.target.closest('.dct-tab')) start(); });
+    window.addEventListener('resize', () => { if (!canScroll()) start(); }, { passive: true });
   }
 }
 

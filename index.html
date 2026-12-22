@@ -28,47 +28,88 @@
 
     <!-- Hero -->
     <section class="hero-masthead">
-      <p class="hero-statement anim anim-3">A <span class="accent">systems-driven </span> designer building interfaces and experiences for med tech products that help everyday people live <span class="accent">happier, healthier</span> lives. </p>
-      <p class="hero-subline anim anim-4">I’ve worked with global brands <b>Under Armour, Samsung, Garmin and Olympus,</b> on cross-functional international teams building experiences for products that have helped millions of people achieve their health and fitness goals.</p>
+      <img class="hero-logo anim anim-2" src="assets/images/dct-line-pattern-logo.png" width="171" height="171" alt="" />
+      <p class="hero-statement anim anim-3">I’m a <span class="accent">systems-driven</span> designer building interfaces and experiences for health &amp; medical software applications that help everyday people live <span class="accent">happier, healthier lives</span>.</p>
+      <p class="hero-subline anim anim-4">I’ve worked with <span class="accent">global brands</span> <b>Under Armour, Samsung, Garmin</b> and <b>Olympus</b>, on <span class="accent">cross-functional international teams</span> building experiences for products that have helped <span class="accent">millions</span> achieve their health and fitness goals.</p>
     </section>
-  
-    <!-- Case Studies -->
-    <div class="card-grid">
-    <a class="cs-card" href="/ods" style="--span: 5;">
-      <div class="cs-card-media">
-        <img class="cs-card-image" src="assets/images/card.hero.ods1.jpg" alt="OlySense Design System" />
-        <img class="cs-card-logo" src="assets/images/Olysense Design System.svg" alt="" />
+
+    <!-- Tabs: Work / Projects / About. The panels below are shown one at a time. -->
+    <dct-tabs class="home-tabs anim anim-5" aria-label="Portfolio sections">
+      <button id="tab-work" aria-controls="panel-work">Work</button>
+      <button id="tab-projects" aria-controls="panel-projects">Projects</button>
+      <button id="tab-about" aria-controls="panel-about">About</button>
+    </dct-tabs>
+
+    <!-- Work: client case studies -->
+    <div class="tab-panel" id="panel-work">
+      <div class="card-grid">
+        <!-- OlySense -->
+        <a class="cs-card" href="/ods" style="--span: 4;">
+          <div class="cs-card-media">
+            <img class="cs-card-image" src="assets/images/card.hero.ods1.jpg" alt="OlySense Design System" />
+            <img class="cs-card-logo" src="assets/images/Olysense Design System.svg" alt="" />
+          </div>
+        </a>
+        <!-- UA Baselayer -->
+        <a class="cs-card" href="/ua-baselayer" style="--span: 8;">
+          <div class="cs-card-media">
+            <img class="cs-card-image" src="assets/images/card.hero.uabaselayer.jpg" alt="UA Baselayer Design System" />
+            <img class="cs-card-logo" src="assets/images/UA Baselayer.svg" alt="" />
+          </div>
+        </a>
+        <!-- UA Samsung -->
+        <a class="cs-card" href="/ua-samsung" style="--span: 6;">
+          <div class="cs-card-media">
+            <img class="cs-card-image" src="assets/images/cs.uasamsung.mmr.heroimage.png" alt="UA Samsung" />
+            <img class="cs-card-logo" src="assets/images/UA Samsung Lockup.svg" alt="" />
+          </div>
+        </a>
+        <!-- MFP Insights -->
+        <a class="cs-card" href="/mfpinsights" style="--span: 6;">
+          <div class="cs-card-media">
+            <img class="cs-card-image" src="assets/images/card.hero.mfpnutritioninsights.jpg" alt="MyFitnessPal Nutrition Insights" />
+            <img class="cs-card-logo" src="assets/images/myfitnesspal.svg" alt="" />
+          </div>
+        </a>
       </div>
-  
-    </a>
-      <!-- UA Baselayer -->
-      <a class="cs-card" href="/ua-baselayer" style="--span: 7;">
-        <div class="cs-card-media">
-          <img class="cs-card-image" src="assets/images/card.hero.uabaselayer.jpg" alt="UA Baselayer Design System" />
-          <img class="cs-card-logo" src="assets/images/UA Baselayer.svg" alt="" />
+    </div>
+
+    <!-- Projects: side projects and tools (PROPOSED layout, not in Figma yet).
+         Same card component as Work. One project fills the row; add more
+         as 6 + 6 pairs. -->
+    <div class="tab-panel" id="panel-projects" hidden>
+      <div class="card-grid">
+        <!-- Echoes -->
+        <a class="cs-card" href="/echoes" style="--span: 12;">
+          <div class="cs-card-media">
+            <img class="cs-card-image" src="assets/images/cs.echoes.pattern.png" alt="Echoes Figma plugin" />
+            <img class="cs-card-logo" src="assets/images/echoes-mark.svg" alt="" />
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- About (PROPOSED layout and DRAFT copy, not in Figma yet).
+         Photo + short bio, three meta tiles, résumé link, then the
+         existing contact form. -->
+    <div class="tab-panel" id="panel-about" hidden>
+      <div class="about-grid">
+        <img class="about-photo" src="assets/images/photo.about.png" alt="Daniel in a red cap in front of a waterfall" />
+        <div class="about-body">
+          <h2>Hi, I’m Daniel.</h2>
+          <p>I spent nearly a decade at Under Armour designing MapMyFitness, MapMyRun and MyFitnessPal. Then I moved into design systems at Olympus, building a shared component library for teams making endoscopic software.</p>
+          <p>Now I build with AI in the loop. This site runs on dct, my own token system, and side projects like Echoes grow out of it.</p>
+          <div class="meta-grid">
+            <meta-tile style="--span: 4;" label="Experience" value="13 years in product design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -9" /><path d="M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2" /><path d="M12 12l0 .01" /><path d="M3 13a20 20 0 0 0 18 0" /></svg></meta-tile>
+            <meta-tile style="--span: 4;" label="Focus" value="Design systems, health and fitness"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-8 4l8 4l8 -4l-8 -4" /><path d="M4 12l8 4l8 -4" /><path d="M4 16l8 4l8 -4" /></svg></meta-tile>
+            <meta-tile style="--span: 4;" label="Based in" value="Asheville, NC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /><path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0" /></svg></meta-tile>
+          </div>
+          <div class="about-actions">
+            <dct-button variant="secondary" href="resume/">View résumé</dct-button>
+          </div>
         </div>
-      </a>
-      <!-- UA Samsung -->
-      <a class="cs-card" href="/ua-samsung" style="--span: 7;">
-        <div class="cs-card-media">
-          <img class="cs-card-image" src="assets/images/cs.uasamsung.mmr.heroimage.png" alt="UA Samsung" />
-          <img class="cs-card-logo" src="assets/images/UA Samsung Lockup.svg" alt="" />
-        </div>
-      </a>
-      <!-- MFP Insights -->
-      <a class="cs-card" href="/mfpinsights" style="--span: 5;">
-        <div class="cs-card-media">
-          <img class="cs-card-image" src="assets/images/card.hero.mfpnutritioninsights.jpg" alt="MyFitnessPal Nutrition Insights"/>
-          <img class="cs-card-logo" src="assets/images/myfitnesspal.svg" alt="" />
-        </div>
-      </a>
-      <!-- Echoes (side project) -->
-      <a class="cs-card" href="/echoes" style="--span: 12;">
-        <div class="cs-card-media">
-          <img class="cs-card-image" src="assets/images/cs.echoes.pattern.png" alt="Echoes Figma plugin" />
-          <img class="cs-card-logo" src="assets/images/echoes-mark.svg" alt="" />
-        </div>
-      </a>
+      </div>
+      <contact-form></contact-form>
     </div>
 
     <!-- Footer -->

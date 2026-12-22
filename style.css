@@ -451,6 +451,9 @@ site-nav {
   gap: 12px;
 }
 
+/* Home: the icon pill alone, centred (the logo in the hero names the site). */
+.home-nav .nav-inner { justify-content: center; }
+
 .nav-right {
   display: flex;
   align-items: center;
@@ -837,44 +840,60 @@ html .contact-header h2 {
    ============================================================ */
 
 /* ── Hero masthead ─────────────────────────────── */
+/* Logo, then the statement and subline centred on the middle six
+   columns. */
 .hero-masthead {
   position: relative;
   overflow: hidden;
   align-items: start;
-  padding: 180px 0 80px;
+  row-gap: 0;
+  padding: 152px 0 40px;
+  text-align: center;
+}
+
+/* The exported PNG includes the logo's drop shadow (171px around a
+   126px mark), so negative margins keep the 126px slot from Figma. */
+.hero-logo {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 171px;
+  height: 171px;
+  margin: -22.5px -22.5px calc(72px - 22.5px);
 }
 
 .hero-statement {
-  grid-column: 2 / span 8;
-  font-family: var(--dct-font-family-sans), sans-serif;
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(768px, 100%);
+  font-family: var(--dct-font-family-display), var(--dct-font-family-sans), sans-serif;
   font-size: var(--dct-font-size-3xl);
-  font-weight: var(--dct-font-weight-semibold);
-  line-height: 1.4;
-  letter-spacing: var(--dct-font-letter-spacing-normal);
+  font-weight: var(--dct-font-weight-medium);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
   color: var(--dct-fg-muted);
-  text-wrap: pretty;
-  padding-bottom:24px;
+  text-wrap: balance;
+  padding-bottom: 24px;
 }
 
 .hero-subline {
-  grid-column: 2 / span 6;
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(768px, 100%);
   font-family: var(--dct-font-family-sans), sans-serif;
-  font-size: var(--dct-font-size-base);
+  font-size: var(--dct-font-size-sm);
   font-weight: var(--dct-font-weight-regular);
-  line-height: 1.4;
+  line-height: 1.5;
   letter-spacing: var(--dct-font-letter-spacing-normal);
-  color: var(--dct-fg-subtle);
+  color: var(--dct-fg-muted);
   text-wrap: pretty;
-  max-width:640px;
 }
 
-.hero-statement .accent {
-  color: var(--dct-accent-default);
-  font-weight: var(--dct-font-weight-semibold);
-}
+.hero-statement .accent,
 .hero-subline .accent {
   color: var(--dct-accent-default);
+  font-weight: var(--dct-font-weight-bold);
 }
+.hero-subline b { font-weight: var(--dct-font-weight-bold); }
 
 .section-label {
   display: flex;
@@ -925,8 +944,6 @@ html .contact-header h2 {
 }
 
 @media (max-width: 1023px) {
-  .hero-statement,
-  .hero-subline,
   .scroll-cue {
     grid-column: 1 / span 6;
     padding-left:32px;
@@ -935,9 +952,109 @@ html .contact-header h2 {
 
 @media (max-width: 767px) {
   .hero-masthead {
-    padding: 40px 0 56px;
-    row-gap: 12px;
+    padding: 72px 0 32px;
   }
+  .hero-logo {
+    width: 130px;
+    height: 130px;
+    margin: -17px -17px calc(40px - 17px);
+  }
+  .hero-statement { font-size: var(--dct-font-size-2xl); }
+}
+
+/* ── Home tabs ─────────────────────────────────────────
+   <dct-tabs> (components.js): a segmented control, 480px wide,
+   centred above the panels. The selected tab is a raised chip. */
+.home-tabs {
+  display: flex;
+  gap: 2px;
+  width: min(480px, 100%);
+  margin: 0 auto;
+  padding: 4px;
+  border-radius: var(--dct-border-radius-lg);
+  background: var(--dct-bg-subtle);
+  box-shadow: inset 0 1px 1px rgba(130, 125, 118, 0.1);
+}
+
+.dct-tab {
+  flex: 1 0 0;
+  height: 36px;
+  padding: 0 14px;
+  border: none;
+  border-radius: var(--dct-border-radius-md);
+  background: transparent;
+  font-family: var(--dct-font-family-sans), sans-serif;
+  font-size: var(--dct-font-size-sm);
+  font-weight: var(--dct-font-weight-medium);
+  line-height: 20px;
+  color: var(--dct-fg-muted);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dct-tab:hover { color: var(--dct-fg-default); }
+
+.dct-tab[aria-selected="true"] {
+  background: var(--dct-bg-default);
+  color: var(--dct-fg-default);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.dct-tab:focus-visible,
+.tab-panel:focus-visible {
+  outline: 2px solid var(--dct-accent-default);
+  outline-offset: 2px;
+}
+
+/* Panels share the tabs' 960px column, as do the footer below them. */
+.tab-panel,
+.home-tabs ~ site-footer {
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+.home-tabs ~ site-footer {
+  margin-top: 48px;
+  text-align: center;
+}
+
+/* ── About panel (proposed layout) ─────────────────────
+   Photo on the left four columns, bio and meta tiles on the right
+   eight; stacked on phones. */
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 12px;
+  margin: 48px 0 80px;
+  align-items: start;
+}
+
+.about-photo {
+  grid-column: span 4;
+  width: 100%;
+  border-radius: var(--dct-border-radius-2xl);
+  object-fit: cover;
+}
+
+.about-body {
+  grid-column: span 8;
+  padding-left: 32px;
+}
+
+.about-body h2 { margin-bottom: 16px; }
+
+.about-body p {
+  margin-bottom: 16px;
+  max-width: 560px;
+  color: var(--dct-fg-muted);
+  line-height: 1.6;
+}
+
+.about-body .meta-grid { margin: 24px 0; }
+
+@media (max-width: 767px) {
+  .about-photo { grid-column: 1 / -1; max-width: 320px; }
+  .about-body { grid-column: 1 / -1; padding-left: 0; }
 }
 
 /* ── Pills (tokens page jump links) ────────────────────── */
@@ -968,9 +1085,9 @@ html .contact-header h2 {
    matter how many columns its card spans. */
 .card-grid {
   container-type: inline-size;
-  row-gap: 8px;
-  margin-bottom: 80px;
-  margin-top: clamp(48px, 14vh, 200px);
+  gap: 12px;
+  margin-bottom: 0;
+  margin-top: 48px;
 }
 
 @media (max-width: 767px) {
@@ -1049,7 +1166,7 @@ html .contact-header h2 {
 /* The black behind the image is what it dims to on hover. */
 .cs-card-media {
   position: relative;
-  height: 22cqi;
+  height: 30.7cqi;
   border-radius: var(--dct-border-radius-2xl);
   overflow: hidden;
   background: #000;
